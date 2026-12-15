@@ -1,0 +1,42 @@
+{
+  "generated_by": "scripts/sync_core.py",
+  "files": {
+    "license.js": {
+      "source": "studio/core/license.js",
+      "source_sha256": "399b07ac519db398ebd86dc1791e2c379d659cde2ae4f99d72c82bed5db47324",
+      "global": "StudioLicense",
+      "exports": [
+        "POLAR_CONFIG",
+        "GUMROAD_CONFIG",
+        "PROVIDERS",
+        "DEFAULTS",
+        "fingerprint",
+        "maskKey",
+        "normalizeKey",
+        "looksLikeKey",
+        "LicenseManager",
+        "emptyState",
+        "chromeStorageAdapter",
+        "memoryStorageAdapter"
+      ]
+    },
+    "i18n.js": {
+      "source": "studio/core/i18n.js",
+      "source_sha256": "7995a51502a862410efe9238d22e436fad82ada00bcf54ca3d2838d84cbd6075",
+      "global": "StudioI18n",
+      "exports": [
+        "SUPPORTED_LOCALES",
+        "DEFAULT_LOCALE",
+        "resolveLocale",
+        "I18n",
+        "createI18n",
+        "bundleFromChromeI18n",
+        "unwrapChromeMessages"
+      ]
+    },
+    "design-tokens.css": {
+      "source": "studio/core/design-tokens.css",
+      "source_sha256": "f5faf8775b46c77e23c87a75d163f42c0deaa2ebd2151a3e41b3544eb00598b3"
+    }
+  }
+}

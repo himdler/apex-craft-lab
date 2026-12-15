@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 — 로컬 인보이스 스튜디오</title>
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="vendor/design-tokens.css">
+<style>
+  body { margin: 0; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 96px; }
+  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; }
+  .mark { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+          background: linear-gradient(150deg, var(--accent), #9b7bff); }
+  .mark svg { width: 15px; height: 15px; color: #fff; }
+  h1 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 6px; }
+  h2 { font-size: 15px; letter-spacing: -0.01em; margin: 34px 0 10px; }
+  p, li { color: var(--text-2); font-size: 14px; line-height: 1.75; }
+  ul { padding-left: 18px; margin: 8px 0; }
+  .lede { font-size: 15px; color: var(--text-1); }
+  .meta { color: var(--text-3); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 18px 20px; margin: 18px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border-subtle); color: var(--text-2); vertical-align: top; }
+  th { color: var(--text-3); font-weight: 600; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+  code { font-family: var(--font-mono); font-size: 0.92em; color: var(--text-1); }
+  a { color: var(--accent-text); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .back { display: inline-flex; align-items: center; gap: 6px; margin-top: 40px; font-size: 13px; }
+  .lang { margin-left: auto; }
+  hr { border: none; border-top: 1px solid var(--border-subtle); margin: 40px 0; }
+</style>
+</head>
+<body class="studio-scope">
+<div class="wrap">
+  <div class="top">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 12 5l8 13"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg>
+    </span>
+    <div>
+      <div style="font-weight:600">로컬 인보이스 스튜디오</div>
+      <div class="meta">Apex Craft Lab</div>
+    </div>
+  </div>
+
+  <h1>개인정보처리방침</h1>
+  <div class="meta">최종 수정 2026년 12월 15일 · Privacy Policy</div>
+
+  <p class="lede" style="margin-top:18px">
+    이 제품은 <strong>서버가 없습니다.</strong> 인보이스에 입력한 내용은 이 기기의 브라우저 안에서만
+    계산·저장·인쇄되며, Apex Craft Lab을 포함한 어떤 곳으로도 전송되지 않습니다.
+  </p>
+
+  <h2>1. 기기에 저장되는 것</h2>
+  <p>모든 데이터는 브라우저의 <code>localStorage</code>에만 저장됩니다. 다른 사이트나 다른 프로그램은
+     이 값을 읽을 수 없고, 저희도 읽을 수 없습니다.</p>
+  <table>
+    <tr><th>항목</th><th>내용</th><th>지우는 방법</th></tr>
+    <tr><td>작성 중인 인보이스</td><td>입력한 모든 필드, 품목, 메모</td><td>브라우저 데이터 삭제</td></tr>
+    <tr><td>프리셋</td><td>발행자·고객 정보</td><td>앱에서 삭제 또는 브라우저 데이터 삭제</td></tr>
+    <tr><td>인보이스 기록</td><td>“기록에 저장”한 문서 사본</td><td>기록 창에서 삭제</td></tr>
+    <tr><td>로고·서명 이미지</td><td>업로드하거나 그린 이미지(축소 후 저장)</td><td>앱에서 제거 또는 브라우저 데이터 삭제</td></tr>
+    <tr><td>라이선스 캐시</td><td>키의 마지막 4자리, 확인 시각, 서명된 판정</td><td>라이선스 창의 “이 기기에서 제거”</td></tr>
+    <tr><td>화면 설정</td><td>UI 언어, 테마, 확대 비율</td><td>브라우저 데이터 삭제</td></tr>
+  </table>
+
+  <h2>2. 전송되는 것</h2>
+  <p>인보이스 내용, 고객 정보, 로고, 서명은 <strong>절대</strong> 전송되지 않습니다. 앱에는 분석 도구,
+     광고, 쿠키, 계정 로그인이 없습니다.</p>
+  <p>예외는 라이선스 인증 한 가지입니다. Pro 키를 입력하고 “인증”을 눌렀을 때만, 키와 이 제품의
+     조직 식별자가 판매처인 Polar의 라이선스 API(<code>api.polar.sh</code>)로 전송됩니다. 이 요청에는
+     인보이스 데이터가 포함되지 않습니다. 인증 결과는 이 기기에 서명된 형태로 캐시되어, 이후에는
+     인터넷 없이도 동작합니다.</p>
+
+  <h2>3. 백업 파일</h2>
+  <p>“백업”을 누르면 인보이스가 담긴 JSON 파일이 내 컴퓨터의 다운로드 폴더에 저장됩니다. 이 파일은
+     전적으로 사용자의 것이며, 어디에 보관하거나 누구에게 보낼지도 사용자가 정합니다. 파일에는
+     고객 이름·주소·이메일과 서명 이미지가 들어 있을 수 있으므로 공유 시 주의하세요.</p>
+
+  <h2>4. 아동 및 제3자</h2>
+  <p>이 제품은 만 14세 미만 아동을 대상으로 하지 않으며, 어떤 제3자에게도 데이터를 판매·공유하지
+     않습니다. 결제는 Polar가 처리하며, 결제 정보는 저희에게 전달되지 않습니다.</p>
+
+  <h2>5. 문의</h2>
+  <p>개인정보 관련 문의: <a href="mailto:hello@apexcraftlab.com">hello@apexcraftlab.com</a></p>
+
+  <hr>
+
+  <h1 style="font-size:22px">Privacy Policy (English)</h1>
+  <p class="lede" style="margin-top:12px">
+    This product has <strong>no server</strong>. Everything you type into an invoice is calculated,
+    stored and printed inside this browser tab. Nothing is sent to Apex Craft Lab or anyone else.
+  </p>
+
+  <h2>1. What is stored on your device</h2>
+  <p>The invoice draft, saved presets, the invoice history you save, logo and signature images,
+     a license cache and your view settings live in this browser's <code>localStorage</code>. No other
+     site or program can read them, and we cannot either. Clearing the browser's site data removes all
+     of it; the license sheet also has “Remove from this device”.</p>
+
+  <h2>2. What is transmitted</h2>
+  <p>Invoice content, client details, logos and signatures are never transmitted. There is no
+     analytics, no advertising, no cookie and no account.</p>
+  <p>The single exception is license activation: when you enter a Pro key and press Activate, the key
+     and this product's organization id are sent to <code>api.polar.sh</code>, the store that sold it.
+     The invoice is not part of that request. The verdict is cached on the device, so the product keeps
+     working offline afterwards.</p>
+
+  <h2>3. Backups</h2>
+  <p>“Backup” writes a JSON file to your downloads folder. The file is yours; it may contain client
+     names, addresses, emails and a signature image, so treat it like any other business document.</p>
+
+  <h2>4. Contact</h2>
+  <p><a href="mailto:hello@apexcraftlab.com">hello@apexcraftlab.com</a></p>
+
+  <a class="back" href="index.html">← 앱으로 돌아가기 · Back to the app</a>
+</div>
+</body>
+</html>

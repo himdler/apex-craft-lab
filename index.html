@@ -94,6 +94,33 @@
         margin: 0 0 14px;
         font-size: 15px;
       }
+      .card-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .card-head h2 {
+        margin: 0;
+      }
+      .pill {
+        flex: none;
+        padding: 3px 9px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--text-3);
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+      .pill--price {
+        border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+        color: var(--accent);
+      }
+      .launch {
+        font-weight: 600;
+      }
       .links {
         display: flex;
         flex-wrap: wrap;
@@ -133,7 +160,10 @@
       </p>
 
       <section class="card">
-        <h2>Shopify Store X-ray</h2>
+        <div class="card-head">
+          <h2>Shopify Store X-ray</h2>
+          <span class="pill">Chrome extension</span>
+        </div>
         <p>
           See what any Shopify storefront is really built with: the apps and tracking pixels it
           loads, its theme, its catalog size, its price spread and a health score — then export the
@@ -141,6 +171,22 @@
         </p>
         <div class="links">
           <a href="store-xray/privacy.html">Privacy policy</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Local Invoice Studio</h2>
+          <span class="pill pill--price">$19 · one-time</span>
+        </div>
+        <p>
+          Write an invoice or a Korean 거래명세표 in the browser and print it to PDF: four templates,
+          your logo and brand colour, a signature pad, saved clients and invoice history. Everything
+          stays on your machine — no account, no upload.
+        </p>
+        <div class="links">
+          <a class="launch" href="invoice-studio/">Launch App →</a>
+          <a href="invoice-studio/privacy.html">Privacy policy</a>
         </div>
       </section>
 

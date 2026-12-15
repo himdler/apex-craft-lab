@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Local Invoice Studio — Apex Craft Lab</title>
+<meta name="description" content="A local-first invoice studio: real A4/Letter paper preview, four templates, five currencies, VAT or sales tax, and a clean PDF. Nothing leaves your device.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b7bff'/%3E%3Cpath d='M20 44 32 20 44 44' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='39' r='3' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/design-tokens.css">
+<link rel="stylesheet" href="app.css">
+<style id="print-page">@page { size: A4 portrait; margin: 0; }</style>
+</head>
+<body class="studio-scope">
+
+<header class="appbar">
+  <div class="appbar__brand">
+    <span class="brandmark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 12 5l8 13"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg>
+    </span>
+    <div class="appbar__titles">
+      <span class="appbar__name" data-i18n="app.name">Local Invoice Studio</span>
+      <span class="appbar__studio" data-i18n="app.studio">Apex Craft Lab</span>
+    </div>
+  </div>
+
+  <div class="appbar__doc">
+    <span class="appbar__doc-number" id="docNumberChip">—</span>
+    <span class="appbar__doc-client truncate" id="docClientChip"></span>
+  </div>
+
+  <span class="appbar__spacer"></span>
+
+  <div class="appbar__actions">
+    <span class="pro-badge" id="proBadge" hidden>PRO</span>
+    <button class="icon-btn" id="btnUndo" data-i18n-title="action.undo" title="Undo" aria-label="Undo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></svg>
+    </button>
+    <button class="icon-btn" id="btnRedo" data-i18n-title="action.redo" title="Redo" aria-label="Redo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9h-9a7 7 0 0 0 0 14h3"/></svg>
+    </button>
+    <span style="width:1px;height:18px;background:var(--border)"></span>
+    <button class="icon-btn" id="btnHistory" data-i18n-title="action.history" title="History" aria-label="History">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v5h5"/><path d="M12 8v4.5l3 1.8"/></svg>
+    </button>
+    <button class="icon-btn" id="btnExport" data-i18n-title="action.export" title="Backup" aria-label="Backup">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>
+    </button>
+    <button class="icon-btn" id="btnImport" data-i18n-title="action.import" title="Restore" aria-label="Restore">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>
+    </button>
+    <button class="btn btn--ghost btn--sm" id="btnLang">한국어</button>
+    <button class="icon-btn" id="btnTheme" data-i18n-title="action.theme" title="Theme" aria-label="Theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <button class="btn btn--ghost btn--sm" id="btnLicense">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><circle cx="8" cy="12" r="4"/><path d="M12 12h9"/><path d="M18 12v3"/></svg>
+      <span data-i18n="action.license">License</span>
+    </button>
+    <button class="btn btn--primary btn--sm" id="btnPrint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="1.6"/><path d="M7 17h10v4H7z"/></svg>
+      <span class="btn--label" data-i18n="action.print">Print / PDF</span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-switch" role="group">
+  <button type="button" id="btnMobileEdit" aria-pressed="true" data-i18n="preview.edit">Edit</button>
+  <button type="button" id="btnMobileView" aria-pressed="false" data-i18n="preview.view">Preview</button>
+</div>
+
+<main class="app" id="app" data-mobile="edit">
+
+  <section class="editor" aria-label="Editor">
+    <nav class="tabs editor__tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" data-tab="document" aria-selected="true" data-i18n="tab.document">Document</button>
+      <button class="tab" role="tab" data-tab="parties" aria-selected="false" data-i18n="tab.parties">Parties</button>
+      <button class="tab" role="tab" data-tab="items" aria-selected="false" data-i18n="tab.items">Items</button>
+      <button class="tab" role="tab" data-tab="summary" aria-selected="false" data-i18n="tab.summary">Totals</button>
+      <button class="tab" role="tab" data-tab="design" aria-selected="false" data-i18n="tab.design">Design</button>
+    </nav>
+
+    <div class="editor__scroll" id="editorScroll">
+
+      <!-- ---------------------------------------------------------------- -->
+      <!-- Document                                                          -->
+      <!-- ---------------------------------------------------------------- -->
+      <div class="panel" id="panel-document" role="tabpanel">
+
+        <div class="group">
+          <div class="field">
+            <div class="field__label-row">
+              <span class="field-label" data-i18n="doc.number"></span>
+              <button class="icon-btn" id="btnAutoNumber" data-i18n-title="action.autoNumber" title="Next number" aria-label="Next number" style="width:22px;height:22px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M20 11A8 8 0 1 0 18 16.5"/><path d="M20 5v6h-6"/></svg>
+              </button>
+            </div>
+            <input class="input input--mono" data-field="meta.number" spellcheck="false" autocomplete="off">
+            <span class="field__hint" data-i18n="doc.numberHint"></span>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <span class="field-label" data-i18n="doc.issue"></span>
+              <input class="input" type="date" data-field="meta.issueDate">
+            </div>
+            <div class="field">
+              <span class="field-label" data-i18n="doc.due"></span>
+              <input class="input" type="date" data-field="meta.dueDate">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <span class="field-label" data-i18n="doc.terms"></span>
+              <div class="inline">
+                <input class="input input--num" type="number" min="0" max="365" step="1" data-field="meta.termsDays" style="width:80px">
+                <span class="field__hint" data-i18n="doc.termsSuffix"></span>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label" data-i18n="doc.po"></span>
+              <input class="input" data-field="meta.poNumber" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group__title" data-i18n="doc.status"></div>
+          <div class="seg seg--block" id="statusSeg">
+            <button type="button" data-value="draft" aria-pressed="false" data-i18n="doc.status.draft"></button>
+            <button type="button" data-value="sent" aria-pressed="false" data-i18n="doc.status.sent"></button>
+            <button type="button" data-value="paid" aria-pressed="false" data-i18n="doc.status.paid"></button>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group__title" data-i18n="doc.currency"></div>
+          <div class="currency-grid" id="currencyGrid"></div>
+        </div>
+
+        <div class="group">
+          <div class="grid-2">
+            <div class="field">
+              <span class="field-label" data-i18n="doc.language"></span>
+              <select class="select" data-field="meta.locale">
+                <option value="en" data-i18n="doc.lang.en"></option>
+                <option value="ko" data-i18n="doc.lang.ko"></option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field-label" data-i18n="doc.kind"></span>
+              <select class="select" data-field="meta.kind">
+                <option value="invoice" data-i18n="doc.kind.invoice"></option>
+                <option value="statement" data-i18n="doc.kind.statement"></option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <span class="field-label" data-i18n="doc.paper"></span>
+              <select class="select" data-field="meta.paper">
+                <option value="a4" data-i18n="doc.paper.a4"></option>
+                <option value="letter" data-i18n="doc.paper.letter"></option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field-label" data-i18n="design.density"></span>
+              <select class="select" data-field="meta.density">
+                <option value="compact" data-i18n="design.density.compact"></option>
+                <option value="normal" data-i18n="design.density.normal"></option>
+                <option value="roomy" data-i18n="design.density.roomy"></option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="between">
+            <div>
+              <div class="group__title" data-i18n="action.new"></div>
+              <div class="group__hint" data-i18n="doc.newHint"></div>
+            </div>
+            <div class="inline">
+              <button class="btn btn--sm" id="btnNew" data-i18n="action.new">New invoice</button>
+              <button class="btn btn--sm" id="btnDuplicate" data-i18n="action.duplicate">Duplicate</button>
+            </div>
+          </div>
+          <div class="between">
+            <div>
+              <div class="group__title" data-i18n="action.history"></div>
+              <div class="group__hint" id="historyHint"></div>
+            </div>
+            <button class="btn btn--sm" id="btnSaveHistory" data-i18n="action.save">Save to history</button>
+          </div>
+          <div class="between">
+            <div>
+              <div class="group__title" data-i18n="action.export"></div>
+              <div class="group__hint" data-i18n="backup.hint"></div>
+            </div>
+            <div class="inline">
+              <button class="btn btn--sm" id="btnExport2" data-i18n="action.export">Backup</button>
+              <button class="btn btn--sm" id="btnImport2" data-i18n="action.import">Restore</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pro-strip" id="proStrip">
+          <div class="grow">
+            <strong id="proStripTitle">Free</strong>
+            <div class="group__hint" id="proStripText"></div>
+          </div>
+          <button class="btn btn--sm btn--primary" id="btnUpgrade" data-i18n="action.license">License</button>
+        </div>
+
+      </div>
+
+      <!-- ---------------------------------------------------------------- -->
+      <!-- Parties                                                           -->
+      <!-- ---------------------------------------------------------------- -->
+      <div class="panel" id="panel-parties" role="tabpanel" hidden>
+
+        <div class="group">
+          <div class="between">
+            <div class="group__title" data-i18n="party.from"></div>
+            <div class="preset-bar">
+              <select class="select" id="fromPresets" aria-label="From presets"></select>
+              <button class="icon-btn" id="btnSaveFromPreset" data-i18n-title="action.savePreset" title="Save as preset" aria-label="Save as preset">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v6h7V4"/><path d="M8 20v-6h8v6"/></svg>
+              </button>
+              <button class="icon-btn" id="btnDeleteFromPreset" data-i18n-title="action.deletePreset" title="Delete preset" aria-label="Delete preset">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-i18n="party.name"></span>
+            <input class="input" data-field="from.name" autocomplete="off">
+          </div>
+          <div class="field">
+            <span class="field-label" data-i18n="party.contact"></span>
+            <input class="input" data-field="from.contact" autocomplete="off">
+          </div>
+          <div class="field">
+            <span class="field-label" data-i18n="party.address"></span>
+            <textarea class="textarea" data-field="from.address" data-i18n-placeholder="party.addressPlaceholder" rows="3"></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field"><span class="field-label" data-i18n="party.email"></span><input class="input" type="email" data-field="from.email" autocomplete="off"></div>
+            <div class="field"><span class="field-label" data-i18n="party.phone"></span><input class="input" data-field="from.phone" autocomplete="off"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><span class="field-label" data-i18n="party.website"></span><input class="input" data-field="from.website" autocomplete="off"></div>
+            <div class="field"><span class="field-label" data-i18n="party.taxId"></span><input class="input" data-field="from.taxId" autocomplete="off"></div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="group">
+          <div class="between">
+            <div class="group__title" data-i18n="party.to"></div>
+            <div class="preset-bar">
+              <select class="select" id="toPresets" aria-label="Client presets"></select>
+              <button class="icon-btn" id="btnSaveToPreset" data-i18n-title="action.savePreset" title="Save as preset" aria-label="Save as preset">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v6h7V4"/><path d="M8 20v-6h8v6"/></svg>
+              </button>
+              <button class="icon-btn" id="btnDeleteToPreset" data-i18n-title="action.deletePreset" title="Delete preset" aria-label="Delete preset">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-i18n="party.name"></span>
+            <input class="input" data-field="to.name" autocomplete="off">
+          </div>
+          <div class="field">
+            <span class="field-label" data-i18n="party.contact"></span>
+            <input class="input" data-field="to.contact" autocomplete="off">
+          </div>
+          <div class="field">
+            <span class="field-label" data-i18n="party.address"></span>
+            <textarea class="textarea" data-field="to.address" data-i18n-placeholder="party.addressPlaceholder" rows="3"></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field"><span class="field-label" data-i18n="party.email"></span><input class="input" type="email" data-field="to.email" autocomplete="off"></div>
+            <div class="field"><span class="field-label" data-i18n="party.phone"></span><input class="input" data-field="to.phone" autocomplete="off"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><span class="field-label" data-i18n="party.website"></span><input class="input" data-field="to.website" autocomplete="off"></div>
+            <div class="field"><span class="field-label" data-i18n="party.taxId"></span><input class="input" data-field="to.taxId" autocomplete="off"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ---------------------------------------------------------------- -->
+      <!-- Items                                                             -->
+      <!-- ---------------------------------------------------------------- -->
+      <div class="panel" id="panel-items" role="tabpanel" hidden>
+        <div class="group">
+          <div class="between">
+            <div class="group__title" id="itemsCount" data-i18n="tab.items"></div>
+          </div>
+          <div class="items" id="itemsList"></div>
+          <button class="btn btn--block" id="btnAddItem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:14px;height:14px"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span data-i18n="action.addItem">Add line</span>
+          </button>
+          <div class="group__hint" data-i18n="items.taxRateHint"></div>
+        </div>
+      </div>
+
+      <!-- ---------------------------------------------------------------- -->
+      <!-- Totals                                                            -->
+      <!-- ---------------------------------------------------------------- -->
+      <div class="panel" id="panel-summary" role="tabpanel" hidden>
+
+        <div class="group">
+          <div class="between">
+            <div class="group__title" data-i18n="sum.discount"></div>
+            <div class="seg" id="discountSeg">
+              <button type="button" data-value="none" aria-pressed="true" data-i18n="sum.none"></button>
+              <button type="button" data-value="percent" aria-pressed="false">%</button>
+              <button type="button" data-value="amount" aria-pressed="false" data-i18n="sum.amount"></button>
+            </div>
+          </div>
+          <div class="field" id="discountValueField">
+            <div class="inline">
+              <input class="input input--num" data-field="totals.discount.value" type="number" min="0" step="0.01" style="width:120px">
+              <span class="field__hint" id="discountUnit">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="between">
+            <div class="group__title" data-i18n="sum.shipping"></div>
+            <button class="switch" id="shippingSwitch" role="switch" aria-checked="false" aria-label="Shipping"></button>
+          </div>
+          <div id="shippingFields" hidden>
+            <div class="grid-2">
+              <div class="field">
+                <span class="field-label" data-i18n="items.amount"></span>
+                <input class="input input--num" data-field="totals.shipping.amount" type="number" min="0" step="0.01">
+              </div>
+              <label class="field field--row" style="align-items:flex-end">
+                <span class="field-label" data-i18n="sum.shippingTaxable"></span>
+                <input type="checkbox" data-field="totals.shipping.taxable" class="checkbox">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="between">
+            <div class="group__title" data-i18n="sum.tax"></div>
+            <div class="seg" id="taxSeg">
+              <button type="button" data-value="none" aria-pressed="true" data-i18n="sum.none"></button>
+              <button type="button" data-value="percent" aria-pressed="false" data-i18n="sum.taxMode.percent"></button>
+              <button type="button" data-value="per-line" aria-pressed="false" data-i18n="sum.taxMode.perLine"></button>
+            </div>
+          </div>
+          <div id="taxFields">
+            <div class="grid-2">
+              <div class="field">
+                <span class="field-label" data-i18n="sum.taxRate"></span>
+                <div class="inline">
+                  <input class="input input--num" data-field="totals.tax.rate" type="number" min="0" max="100" step="0.01" style="width:90px">
+                  <span class="field__hint">%</span>
+                </div>
+              </div>
+              <label class="field field--row" style="align-items:flex-end">
+                <span class="field-label" data-i18n="sum.taxInclusive"></span>
+                <button class="switch" id="inclusiveSwitch" role="switch" aria-checked="false" aria-label="Inclusive tax"></button>
+              </label>
+            </div>
+            <div class="group__hint" style="margin-top:8px" data-i18n="sum.taxInclusiveHint"></div>
+            <div class="inline" style="margin-top:8px;flex-wrap:wrap">
+              <button class="chip" id="btnVat10" data-i18n="sum.taxVat"></button>
+              <button class="chip" id="btnSalesTax" data-i18n="sum.taxSales"></button>
+            </div>
+            <div class="group__hint" style="margin-top:8px" data-i18n="sum.taxNote"></div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group__title" data-i18n="sum.amountPaid"></div>
+          <input class="input input--num" data-field="totals.amountPaid" type="number" min="0" step="0.01">
+          <div class="group__hint" data-i18n="sum.paidHint"></div>
+        </div>
+
+        <div class="group">
+          <div class="field">
+            <span class="field-label" data-i18n="sum.memo"></span>
+            <textarea class="textarea" data-field="notes.memo" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <span class="field-label" data-i18n="sum.terms"></span>
+            <textarea class="textarea" data-field="notes.terms" rows="3"></textarea>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ---------------------------------------------------------------- -->
+      <!-- Design                                                            -->
+      <!-- ---------------------------------------------------------------- -->
+      <div class="panel" id="panel-design" role="tabpanel" hidden>
+
+        <div class="group">
+          <div class="group__title" data-i18n="design.template"></div>
+          <div class="tpl-grid" id="templateGrid"></div>
+        </div>
+
+        <div class="group">
+          <div class="group__title" data-i18n="design.accent"></div>
+          <div class="accent-row" id="accentRow"></div>
+        </div>
+
+        <div class="group">
+          <div class="group__title" data-i18n="design.logo"></div>
+          <div class="logo-row">
+            <div class="logo-preview" id="logoPreview"><span data-i18n="design.logoNone"></span></div>
+            <div class="stack-6 grow">
+              <div class="inline">
+                <button class="btn btn--sm" id="btnLogo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M5 16v3.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V16"/></svg>
+                  <span data-i18n="action.pickLogo">Upload logo</span>
+                </button>
+                <button class="btn btn--sm btn--ghost" id="btnLogoRemove" data-i18n="action.removeLogo" hidden>Remove</button>
+              </div>
+              <div class="group__hint" data-i18n="design.logoHint"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group__title" data-i18n="design.signature"></div>
+          <div class="sign-card">
+            <div class="between">
+              <div class="inline">
+                <div class="logo-preview" id="signPreview" style="width:96px;height:44px;background:#fff;border-style:solid"></div>
+                <div class="stack-6">
+                  <strong style="font-size:var(--fs-sm)" id="signModeLabel">—</strong>
+                  <span class="group__hint" data-i18n="design.signatureHint"></span>
+                </div>
+              </div>
+            </div>
+            <div class="inline" style="margin-top:10px;flex-wrap:wrap">
+              <button class="btn btn--sm" id="btnSignDraw" data-i18n="action.signHere">Draw signature</button>
+              <button class="btn btn--sm" id="btnSignUpload" data-i18n="action.signUpload">Upload image</button>
+              <button class="btn btn--sm btn--ghost" id="btnSignClear" data-i18n="action.remove">Remove</button>
+            </div>
+            <div class="grid-2" style="margin-top:10px">
+              <div class="field"><span class="field-label" data-i18n="design.signatureName"></span><input class="input input--sm" data-field="signature.name" autocomplete="off"></div>
+              <div class="field"><span class="field-label" data-i18n="design.signatureRole"></span><input class="input input--sm" data-field="signature.role" autocomplete="off"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="between">
+            <div class="group__title" data-i18n="design.density"></div>
+            <div class="seg" id="densitySeg">
+              <button type="button" data-value="compact" aria-pressed="false" data-i18n="design.density.compact"></button>
+              <button type="button" data-value="normal" aria-pressed="true" data-i18n="design.density.normal"></button>
+              <button type="button" data-value="roomy" aria-pressed="false" data-i18n="design.density.roomy"></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="editor__foot">
+      <div class="editor__foot-amounts grow">
+        <span class="editor__foot-label" data-i18n="sum.total"></span>
+        <span class="editor__foot-total num" id="footTotal">—</span>
+        <span class="editor__foot-balance" id="footBalance"></span>
+      </div>
+      <button class="btn btn--primary" id="btnPrint2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="1.6"/><path d="M7 17h10v4H7z"/></svg>
+        <span data-i18n="action.print">Print / PDF</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="preview" aria-label="Preview">
+    <div class="preview__bar">
+      <span data-i18n="preview.title">Preview</span>
+      <button class="preview__checks" id="btnChecks" data-state="ok">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px"><path d="m4 12.5 5 5L20 6"/></svg>
+        <span id="checksLabel">OK</span>
+      </button>
+      <span class="preview__bar-spacer"></span>
+      <div class="preview__zoom">
+        <button class="icon-btn" id="btnZoomOut" aria-label="Zoom out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+        </button>
+        <span class="preview__zoom-value" id="zoomValue">100%</span>
+        <button class="icon-btn" id="btnZoomIn" aria-label="Zoom in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        </button>
+        <button class="btn btn--ghost btn--sm" id="btnZoomFit" data-i18n="preview.fit">Fit</button>
+      </div>
+      <span id="pageBadge"></span>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="paper-wrap" id="paperWrap">
+        <div id="paperMount"></div>
+      </div>
+    </div>
+
+    <div class="review-pop" id="reviewPop" hidden>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ====================================================================== -->
+<!-- License                                                                -->
+<!-- ====================================================================== -->
+<div class="scrim" id="licenseScrim" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="licenseTitle">
+    <div class="modal__head">
+      <div class="grow">
+        <div class="modal__title" id="licenseTitle" data-i18n="license.title">License</div>
+        <div class="modal__sub" data-i18n="license.subtitle"></div>
+      </div>
+      <button class="icon-btn" data-close="licenseScrim" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="license-state" id="licenseState">
+        <div class="grow">
+          <div class="license-state__label" data-i18n="license.plan"></div>
+          <div class="license-state__value" id="licensePlanValue">Free</div>
+          <div class="license-state__meta" id="licenseMeta"></div>
+        </div>
+        <span class="badge" id="licenseBadge">FREE</span>
+      </div>
+
+      <div>
+        <div class="group__title" id="licenseFeaturesTitle" style="margin-bottom:8px" data-i18n="license.features.title"></div>
+        <ul class="feature-list" id="licenseFeatures"></ul>
+      </div>
+
+      <div class="field">
+        <span class="field-label" data-i18n="license.keyLabel"></span>
+        <div class="inline">
+          <input class="input input--mono grow" id="licenseKey" data-i18n-placeholder="license.keyPlaceholder" placeholder="XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+          <button class="btn btn--primary" id="btnActivate" data-i18n="license.activate">Activate</button>
+        </div>
+        <div class="field__hint" id="licenseError" style="color:var(--danger-text)"></div>
+      </div>
+
+      <div class="note-box" id="licenseTestHint"></div>
+      <div class="note-box" data-i18n="license.localNote"></div>
+    </div>
+    <div class="modal__foot">
+      <a class="btn btn--ghost btn--sm" href="privacy.html" target="_blank" rel="noopener" data-i18n="app.privacy">Privacy</a>
+      <button class="btn btn--ghost btn--sm" id="btnDeactivate" hidden data-i18n="license.deactivate">Remove from this device</button>
+      <span class="grow"></span>
+      <span class="group__hint" id="licenseBuyNote" style="max-width:280px;text-align:right"></span>
+      <button class="btn btn--sm" id="btnBuy" hidden></button>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- History                                                                -->
+<!-- ====================================================================== -->
+<div class="scrim" id="historyScrim" hidden>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <div class="modal__head">
+      <div class="grow">
+        <div class="modal__title" id="historyTitle" data-i18n="history.title">Invoice history</div>
+        <div class="modal__sub" id="historySub"></div>
+      </div>
+      <button class="icon-btn" data-close="historyScrim" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body" id="historyBody"></div>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- Signature                                                              -->
+<!-- ====================================================================== -->
+<div class="scrim" id="signScrim" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="signTitle">
+    <div class="modal__head">
+      <div class="grow">
+        <div class="modal__title" id="signTitle" data-i18n="design.signature">Signature</div>
+        <div class="modal__sub" data-i18n="design.signatureHint"></div>
+      </div>
+      <button class="icon-btn" data-close="signScrim" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="sign-pad-wrap">
+        <canvas class="sign-pad" id="signPad"></canvas>
+        <div class="sign-pad-wrap__hint" id="signPadHint" data-i18n="action.signHere"></div>
+      </div>
+      <div class="inline" style="justify-content:space-between">
+        <button class="btn btn--ghost btn--sm" id="btnSignPadClear" data-i18n="action.clear">Clear</button>
+        <button class="btn btn--primary btn--sm" id="btnSignPadSave" data-i18n="action.done">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<input type="file" id="fileImport" accept="application/json,.json" hidden>
+<input type="file" id="fileLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+<input type="file" id="fileSign" accept="image/png,image/jpeg,image/webp" hidden>
+
+<script src="vendor/license.js"></script>
+<script src="vendor/i18n.js"></script>
+<script src="src/config.js"></script>
+<script src="src/strings.js"></script>
+<script src="src/money.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/model.js"></script>
+<script src="src/store.js"></script>
+<script src="src/templates.js"></script>
+<script src="src/license-gate.js"></script>
+<script src="src/signature.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
