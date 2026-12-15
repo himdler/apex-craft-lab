@@ -1,0 +1,548 @@
+<!doctype html>
+<!--
+  Shopify Store X-ray — Privacy Policy
+  ==========================================================================
+  A single self-contained page: no external stylesheet, font, script or image.
+  It can be published as-is on GitHub Pages, Netlify, Cloudflare Pages or any
+  static host, and it is the URL to paste into the Chrome Web Store listing's
+  "Privacy policy" field.
+
+  Source of truth: PRIVACY.md in this folder (same content). If one changes,
+  change both; `npm test` checks the two stay in step.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Privacy Policy — Shopify Store X-ray</title>
+    <meta
+      name="description"
+      content="Privacy policy for the Shopify Store X-ray Chrome extension: zero backend servers, activeTab-only local inspection, and license verification with Polar or Gumroad only when you press Activate."
+    />
+    <style>
+      :root {
+        --canvas: #0b0d12;
+        --surface: #12151d;
+        --surface-2: #171b25;
+        --border: #262b38;
+        --text: #e8ebf2;
+        --text-2: #b3bacb;
+        --text-3: #8992a7;
+        --accent: #a9b4ff;
+        --good: #4ade80;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --canvas: #f7f8fb;
+          --surface: #ffffff;
+          --surface-2: #f1f3f8;
+          --border: #e2e6ef;
+          --text: #141821;
+          --text-2: #454e60;
+          --text-3: #6b7488;
+          --accent: #4338ca;
+          --good: #15803d;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        padding: 48px 20px 96px;
+        background: var(--canvas);
+        color: var(--text);
+        font: 16px/1.68 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", "Segoe UI", Roboto,
+          "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 28px;
+        color: var(--text-2);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      .brand svg {
+        flex: none;
+        color: var(--accent);
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(28px, 4.2vw, 38px);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      .meta {
+        margin: 0 0 28px;
+        color: var(--text-3);
+        font-size: 14px;
+      }
+      .meta code {
+        color: var(--text-2);
+      }
+      .lede {
+        margin: 0 0 32px;
+        padding: 20px 22px;
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--good);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 17px;
+      }
+      .lede strong {
+        font-weight: 650;
+      }
+      h2 {
+        margin: 44px 0 12px;
+        font-size: 20px;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+      }
+      h3 {
+        margin: 26px 0 8px;
+        font-size: 16px;
+      }
+      p {
+        margin: 0 0 14px;
+        color: var(--text-2);
+      }
+      p strong,
+      li strong {
+        color: var(--text);
+      }
+      ul,
+      ol {
+        margin: 0 0 16px;
+        padding-left: 22px;
+        color: var(--text-2);
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 2px;
+      }
+      code {
+        padding: 1px 5px;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        background: var(--surface-2);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+        font-size: 0.86em;
+        color: var(--text);
+        word-break: break-word;
+      }
+      .table-wrap {
+        margin: 0 0 18px;
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14.5px;
+      }
+      th,
+      td {
+        padding: 11px 14px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+      tr:last-child td,
+      tr:last-child th {
+        border-bottom: 0;
+      }
+      th {
+        background: var(--surface-2);
+        color: var(--text-3);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      td {
+        color: var(--text-2);
+      }
+      td:first-child {
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .note {
+        margin: 0 0 18px;
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface-2);
+        color: var(--text-2);
+        font-size: 14.5px;
+      }
+      hr {
+        height: 1px;
+        margin: 52px 0 36px;
+        border: 0;
+        background: var(--border);
+      }
+      .ko {
+        padding: 26px 26px 10px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+      .ko h2 {
+        margin-top: 0;
+      }
+      .ko p:last-child,
+      .ko li:last-child {
+        margin-bottom: 14px;
+      }
+      footer {
+        margin-top: 40px;
+        color: var(--text-3);
+        font-size: 13px;
+      }
+      @media (max-width: 520px) {
+        body {
+          padding: 32px 16px 72px;
+        }
+        .ko {
+          padding: 20px 18px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path
+            d="M3.2 10c1.7-3.4 4-5.1 6.8-5.1S15.1 6.6 16.8 10c-1.7 3.4-4 5.1-6.8 5.1S4.9 13.4 3.2 10Z"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <circle cx="10" cy="10" r="2.1" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <span>Shopify Store X-ray</span>
+      </div>
+
+      <h1>Privacy Policy</h1>
+      <p class="meta">
+        Effective <time datetime="2026-12-15">15 December 2026</time> · Version
+        <code>0.1.0</code> · Chrome extension, Manifest V3 · Contact
+        <a href="mailto:himdler@gmail.com">himdler@gmail.com</a>
+      </p>
+
+      <p class="lede">
+        <strong>There is no server of ours.</strong> Shopify Store X-ray reads a storefront you open,
+        tells you how it is built, and keeps every result inside your browser. Nothing you scan is sent
+        to us, because there is nowhere for it to go.
+      </p>
+
+      <p>
+        Shopify Store X-ray ("X-ray", "the extension") shows you the apps and tracking pixels any
+        Shopify storefront loads, its theme, its catalog size, its price spread and a health score, and
+        can export that catalog to CSV. This policy says, in plain words, exactly what the extension
+        reads, what it stores, and the only two moments it can touch the network.
+      </p>
+
+      <h2>1. What X-ray reads</h2>
+      <p>
+        X-ray reads a page only when you click its toolbar icon on that tab. Chrome's
+        <code>activeTab</code> permission grants access to the tab in front, per click: the extension
+        has no standing access to your browsing, and no content script runs on pages you have not
+        clicked on.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">What</th>
+              <th scope="col">Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The page's HTML</td>
+              <td>
+                At most 300,000 characters, for app, pixel and theme fingerprints and meta tags.
+              </td>
+            </tr>
+            <tr>
+              <td><code>&lt;script&gt;</code> tags and URLs</td>
+              <td>Which vendors' code the store loads.</td>
+            </tr>
+            <tr>
+              <td>Names of the page's own first-party cookies</td>
+              <td>
+                Cookie evidence, for example <code>__kla_id</code>.
+                <strong>Values are never read.</strong>
+              </td>
+            </tr>
+            <tr>
+              <td>Shopify and app globals</td>
+              <td>
+                Presence checks only — <code>window.Shopify</code>, <code>window._learnq</code> and
+                similar: <code>true</code> or <code>false</code>, never their contents.
+              </td>
+            </tr>
+            <tr>
+              <td>DOM markers that matched</td>
+              <td>Widget evidence, for example <code>.jdgm-widget</code>.</td>
+            </tr>
+            <tr>
+              <td>Resource timing entries</td>
+              <td>Page weight in KB and how many scripts load.</td>
+            </tr>
+            <tr>
+              <td>The store's public <code>/products.json</code></td>
+              <td>Up to 4 pages of 250 products, for catalog size, prices, discounts and stock.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The catalog file is the same public JSON any visitor or search engine can request from that
+        store. If the store hides it, X-ray says so and shows the rest of the report.
+      </p>
+      <p>
+        All of this is processed <strong>inside your browser</strong>. The report exists only in the
+        popup's memory and is gone when you close the popup. There is no upload step, no queue, no
+        log — nothing to upload it to.
+      </p>
+
+      <h2>2. What is stored on your device</h2>
+      <p>
+        X-ray uses Chrome's local extension storage (<code>chrome.storage.local</code>). Four keys
+        exist, and nothing else:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Key</th>
+              <th scope="col">Contents</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>studio.theme</code></td>
+              <td><code>dark</code> or <code>light</code>.</td>
+            </tr>
+            <tr>
+              <td><code>studio.locale</code></td>
+              <td>Your interface language (<code>en</code>, <code>ko</code>).</td>
+            </tr>
+            <tr>
+              <td><code>studio.license.v1</code></td>
+              <td>
+                The cached license verdict: provider, plan, the <strong>masked</strong> key
+                (<code>••••1234</code>), a one-way hash of the key, the timing of the check, and a
+                signature.
+              </td>
+            </tr>
+            <tr>
+              <td><code>studio.install.v1</code></td>
+              <td>A random secret generated on this device, used only to sign that cache.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>
+          The full license key is <strong>never</strong> written to storage. It is sent once, when you
+          press Activate, to the store that sold it, and only the last four characters are kept
+          afterwards.
+        </li>
+        <li>
+          If the store's reply includes the email address used at purchase, it is kept in that local
+          cache and is never transmitted anywhere by X-ray.
+        </li>
+        <li>
+          Opening a product row loads that store's product page in a new tab, directly from the store,
+          exactly as typing the address would.
+        </li>
+      </ul>
+      <p>
+        Uninstalling the extension deletes all of it. So does Deactivate in the license panel, which
+        removes the cached verdict.
+      </p>
+
+      <h2>3. When X-ray uses the network</h2>
+      <p>Two kinds of requests, and no others:</p>
+      <ol>
+        <li>
+          <strong>The storefront's own catalog file</strong> —
+          <code>https://&lt;the-store-you-clicked&gt;/products.json</code>. This request goes to the
+          store you are already visiting, from that tab, with the cookies that store already set. It
+          is the same request the store's own front end makes. Nothing about it reaches us.
+        </li>
+        <li>
+          <strong>License verification, only when you press Activate</strong> — your key is checked
+          against the store that issued it:
+          <ul>
+            <li>
+              Polar: <code>POST https://api.polar.sh/v1/licenses/validate</code> with the license key
+              and the organization id.
+            </li>
+            <li>
+              Gumroad: <code>POST https://api.gumroad.com/v2/licenses/verify</code> with the product id
+              and the license key.
+            </li>
+          </ul>
+          These two hosts are <em>optional</em> permissions. Chrome asks you to allow the one you use
+          at the moment you press Activate, and the request is impossible before that. The store that
+          sold you the key necessarily sees your IP address and the key you sent — that is their
+          service, and their privacy policy applies to it.
+        </li>
+      </ol>
+      <p>
+        There is <strong>no analytics, no telemetry, no crash reporting, no advertising SDK, no remote
+        code and no account.</strong> X-ray contains no third-party scripts; every line it runs ships
+        inside the extension package, so nothing is fetched in order to run it.
+      </p>
+
+      <h2>4. What we never do</h2>
+      <ul>
+        <li>
+          We do not collect, receive, store on a server, sell, rent or share your personal data. We
+          have no server that could receive it.
+        </li>
+        <li>
+          We do not read pages you have not clicked on, other tabs, your history, your bookmarks, your
+          downloads, your passwords or your form fields.
+        </li>
+        <li>We do not read cookie values, page input, or anything you type.</li>
+        <li>
+          We do not use your data for advertising, profiling, credit or lending decisions, and we do
+          not let anyone else do so.
+        </li>
+        <li>
+          We do not transfer your data to third parties except for the license check above, which you
+          trigger yourself.
+        </li>
+      </ul>
+      <p class="note">
+        X-ray's use of information received from Chrome complies with the Chrome Web Store User Data
+        Policy, including the Limited Use requirements.
+      </p>
+
+      <h2>5. Permissions and what each one is for</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Permission</th>
+              <th scope="col">Why it exists</th>
+              <th scope="col">When it is granted</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>activeTab</code></td>
+              <td>Read the store in the tab you clicked.</td>
+              <td>Per click of the toolbar icon.</td>
+            </tr>
+            <tr>
+              <td><code>scripting</code></td>
+              <td>Run the read-only collector and the catalog fetch in that tab.</td>
+              <td>With that click.</td>
+            </tr>
+            <tr>
+              <td><code>storage</code></td>
+              <td>Theme, language, cached license verdict.</td>
+              <td>At install.</td>
+            </tr>
+            <tr>
+              <td><code>optional_host_permissions</code></td>
+              <td>
+                <code>https://api.polar.sh/*</code>, <code>https://api.gumroad.com/*</code> — verify a
+                license key with the store that issued it.
+              </td>
+              <td>Only when you press Activate.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        No <code>tabs</code> permission, no <code>&lt;all_urls&gt;</code>, no background page that
+        reads anything, no content script on every page.
+      </p>
+
+      <h2>6. Children</h2>
+      <p>
+        X-ray is a tool for merchants and marketers. It is not directed at children under 13, and it
+        collects no personal information from anyone, children included.
+      </p>
+
+      <h2>7. Changes to this policy</h2>
+      <p>
+        If a future version changes what the extension reads, stores or sends, this document will be
+        updated before that version is published, and the effective date above will change. Material
+        changes will be noted in the extension's release notes on the Chrome Web Store listing.
+      </p>
+
+      <h2>8. Contact</h2>
+      <p>
+        Questions about this policy or about what the extension does:
+        <a href="mailto:himdler@gmail.com">himdler@gmail.com</a>
+      </p>
+
+      <hr />
+
+      <section class="ko" lang="ko">
+        <h2>한국어 요약 (참고용)</h2>
+        <p>위 영문 정책이 정본이고, 아래는 같은 내용의 요약입니다.</p>
+        <ul>
+          <li>
+            <strong>서버가 없습니다.</strong> 스토어 X-ray는 분석 결과를 어디로도 보내지 않습니다.
+            보낼 서버가 없기 때문입니다.
+          </li>
+          <li>
+            <strong>읽는 대상</strong>은 아이콘을 누른 그 탭 하나뿐입니다(Chrome
+            <code>activeTab</code>). 페이지 HTML, 스크립트 주소, 자사 쿠키의 <strong>이름</strong>(값은
+            읽지 않음), Shopify 전역 변수의 존재 여부, DOM 표시, 그리고 누구나 볼 수 있는 공개
+            <code>/products.json</code>입니다.
+          </li>
+          <li>
+            <strong>기기에 남는 것</strong>은 테마, 언어, 라이선스 확인 결과(키는
+            <code>••••1234</code> 형태로 가리고 원문 키는 저장하지 않음), 그리고 그 결과에 서명하는
+            무작위 비밀값뿐입니다. 확장 프로그램을 삭제하면 모두 지워집니다.
+          </li>
+          <li>
+            <strong>네트워크를 쓰는 순간은 두 가지</strong>입니다. ① 클릭한 스토어의 공개
+            <code>/products.json</code> 요청(그 스토어로 가는 요청이며 우리에게 오는 것이 아님), ②
+            <strong>Activate를 눌렀을 때만</strong> 키를 판매처(Polar 또는 Gumroad)에 검증하는 요청.
+            이 두 주소는 선택 권한이라 Activate를 누르는 순간에만 허용을 요청합니다.
+          </li>
+          <li>
+            <strong>개인정보를 수집·판매·공유하지 않습니다.</strong> 분석·광고·추적 코드도 없고,
+            외부에서 내려받아 실행하는 코드도 없습니다.
+          </li>
+          <li>문의: <a href="mailto:himdler@gmail.com">himdler@gmail.com</a></li>
+        </ul>
+      </section>
+
+      <footer>
+        Shopify Store X-ray · Privacy Policy v0.1.0 · Effective 15 December 2026
+      </footer>
+    </main>
+  </body>
+</html>
