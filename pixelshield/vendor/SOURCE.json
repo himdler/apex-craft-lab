@@ -1,0 +1,43 @@
+{
+  "generated_by": "scripts/sync_core.py",
+  "product": "04-privacy-photo-studio",
+  "files": {
+    "license.js": {
+      "source": "studio/core/license.js",
+      "source_sha256": "2f1bb13408e5ac0e0ffd78e129db7007d7cc60688c8df347157d11905487a9f3",
+      "global": "StudioLicense",
+      "exports": [
+        "POLAR_CONFIG",
+        "GUMROAD_CONFIG",
+        "PROVIDERS",
+        "DEFAULTS",
+        "fingerprint",
+        "maskKey",
+        "normalizeKey",
+        "looksLikeKey",
+        "LicenseManager",
+        "emptyState",
+        "chromeStorageAdapter",
+        "memoryStorageAdapter"
+      ]
+    },
+    "i18n.js": {
+      "source": "studio/core/i18n.js",
+      "source_sha256": "7995a51502a862410efe9238d22e436fad82ada00bcf54ca3d2838d84cbd6075",
+      "global": "StudioI18n",
+      "exports": [
+        "SUPPORTED_LOCALES",
+        "DEFAULT_LOCALE",
+        "resolveLocale",
+        "I18n",
+        "createI18n",
+        "bundleFromChromeI18n",
+        "unwrapChromeMessages"
+      ]
+    },
+    "design-tokens.css": {
+      "source": "studio/core/design-tokens.css",
+      "source_sha256": "f5faf8775b46c77e23c87a75d163f42c0deaa2ebd2151a3e41b3544eb00598b3"
+    }
+  }
+}

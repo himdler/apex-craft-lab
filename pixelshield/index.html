@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PixelShield Studio — local photo &amp; privacy studio</title>
+<meta name="description" content="Hide private details, wrap screenshots in a clean window frame, and lay out passport photos on a 4×6 sheet. No upload, no server, no account — every pixel is processed in this tab.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0b0d">
+<meta property="og:title" content="PixelShield Studio">
+<meta property="og:description" content="Redact, mock up and print photos locally, without uploading anything.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b7bff'/%3E%3Cpath d='M32 14 47 20v13c0 9-6.4 14.7-15 17-8.6-2.3-15-8-15-17V20z' fill='none' stroke='white' stroke-width='3.4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='31' r='4' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/design-tokens.css">
+<link rel="stylesheet" href="app.css">
+<style id="printPage">@page { size: A4 portrait; margin: 0; }</style>
+</head>
+<body class="studio-scope">
+
+<header class="appbar">
+  <div class="appbar__brand">
+    <span class="brandmark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 19 6v6.2c0 4.4-3.1 7.4-7 8.8-3.9-1.4-7-4.4-7-8.8V6z"/><circle cx="12" cy="11" r="2.1" fill="currentColor" stroke="none"/>
+      </svg>
+    </span>
+    <div class="appbar__titles">
+      <span class="appbar__name" data-i18n="app.name">PixelShield Studio</span>
+      <span class="appbar__studio" data-i18n="app.tagline">Local photo &amp; privacy studio</span>
+    </div>
+  </div>
+
+  <nav class="modebar" role="tablist" aria-label="Modes" data-i18n-aria-label="mode.tabs">
+    <button class="modebar__tab" role="tab" data-mode="redact" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.4"/><path d="M8 9h3.2M8 12h6M8 15h4" stroke-dasharray="2 2"/></svg>
+      <span data-i18n="mode.redact">Redact</span>
+    </button>
+    <button class="modebar__tab" role="tab" data-mode="mockup" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M3 9h18"/><circle cx="6" cy="7" r=".9" fill="currentColor" stroke="none"/><circle cx="8.6" cy="7" r=".9" fill="currentColor" stroke="none"/></svg>
+      <span data-i18n="mode.mockup">Mockup</span>
+    </button>
+    <button class="modebar__tab" role="tab" data-mode="id" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="3.5" width="9" height="11" rx="1.4"/><path d="M5 17.5h14"/><path d="M5 17.5v3M19 17.5v3M8.5 20.5v-3M15.5 20.5v-3"/></svg>
+      <span data-i18n="mode.id">ID photo</span>
+    </button>
+  </nav>
+
+  <span class="appbar__spacer"></span>
+
+  <div class="appbar__actions">
+    <span class="pro-badge" id="proBadge" hidden>PRO</span>
+    <button class="icon-btn" id="btnUndo" data-i18n-title="action.undo" title="Undo" aria-label="Undo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></svg>
+    </button>
+    <button class="icon-btn" id="btnRedo" data-i18n-title="action.redo" title="Redo" aria-label="Redo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9h-9a7 7 0 0 0 0 14h3"/></svg>
+    </button>
+    <span class="appbar__split" aria-hidden="true"></span>
+    <button class="icon-btn" id="btnCompare" data-i18n-title="action.compareHold" title="Hold to compare" aria-label="Hold to compare">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><rect x="3" y="6" width="6" height="12" rx="1.4"/><rect x="15" y="6" width="6" height="12" rx="1.4" stroke-dasharray="2.4 2.2"/></svg>
+    </button>
+    <button class="icon-btn" id="btnBatch" data-i18n-title="batch.title" title="Batch privacy" aria-label="Batch privacy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="12" height="12" rx="2"/><path d="M8 8V5.5A1.5 1.5 0 0 1 9.5 4H19a2 2 0 0 1 2 2v9.5A1.5 1.5 0 0 1 19.5 17H19"/></svg>
+    </button>
+    <button class="btn btn--ghost btn--sm" id="btnLang">한국어</button>
+    <button class="icon-btn" id="btnTheme" data-i18n-title="action.theme" title="Theme" aria-label="Theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <button class="btn btn--ghost btn--sm" id="btnLicense">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ico-14"><circle cx="8" cy="12" r="4"/><path d="M12 12h9"/><path d="M18 12v3"/></svg>
+      <span data-i18n="action.license">License</span>
+    </button>
+    <button class="btn btn--primary btn--sm" id="btnExport">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="ico-14"><path d="M12 3v11"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>
+      <span data-i18n="action.export">Export</span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-switch" role="group">
+  <button type="button" id="btnMobileTools" aria-pressed="false" data-i18n="mobile.tools">Tools</button>
+  <button type="button" id="btnMobileCanvas" aria-pressed="true" data-i18n="mobile.canvas">Canvas</button>
+</div>
+
+<main class="app" id="app" data-mode="redact" data-mobile="canvas">
+
+  <aside class="panel" id="panel" aria-label="Controls">
+    <div class="panel__head">
+      <div class="panel__title" id="panelTitle"></div>
+      <div class="panel__desc" id="panelDesc"></div>
+    </div>
+
+    <div class="panel__scroll" id="panelScroll">
+
+      <!-- ============================================================== -->
+      <!-- Redact                                                          -->
+      <!-- ============================================================== -->
+      <section class="pgroup" data-panel="redact">
+        <div class="pgroup__title" data-i18n="redact.tool">Shape</div>
+        <div class="seg seg--block" id="toolSeg" role="group">
+          <button type="button" data-tool="rect" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1.5"/></svg>
+            <span data-i18n="redact.tool.rect">Rectangle</span>
+          </button>
+          <button type="button" data-tool="ellipse" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="12" rx="8" ry="6"/></svg>
+            <span data-i18n="redact.tool.ellipse">Ellipse</span>
+          </button>
+          <button type="button" data-tool="brush" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 19c3.5.5 5-2 5-5 0-2 1.5-8 8-9-1 6.5-5 8-7.5 8"/></svg>
+            <span data-i18n="redact.tool.brush">Brush</span>
+          </button>
+        </div>
+
+        <div class="pgroup__title" data-i18n="redact.effect">Effect</div>
+        <div class="seg seg--block" id="effectSeg" role="group">
+          <button type="button" data-effect="mosaic" aria-pressed="true" data-i18n="redact.effect.mosaic">Mosaic</button>
+          <button type="button" data-effect="blur" aria-pressed="false" data-i18n="redact.effect.blur">Blur</button>
+          <button type="button" data-effect="solid" aria-pressed="false" data-i18n="redact.effect.solid">Solid</button>
+        </div>
+
+        <div class="slider" id="strengthRow">
+          <div class="slider__head">
+            <span class="field-label" id="strengthLabel" data-i18n="redact.pixelSize">Pixel size</span>
+            <output class="slider__out num" id="strengthOut">18</output>
+          </div>
+          <input type="range" id="strength" min="4" max="72" step="1" value="18">
+        </div>
+
+        <div class="slider" id="brushRow" hidden>
+          <div class="slider__head">
+            <span class="field-label" data-i18n="redact.brushSize">Brush size</span>
+            <output class="slider__out num" id="brushOut">36</output>
+          </div>
+          <input type="range" id="brushSize" min="8" max="120" step="2" value="36">
+        </div>
+
+        <div class="field" id="colorRow" hidden>
+          <span class="field-label" data-i18n="redact.color">Fill colour</span>
+          <div class="swatches swatches--sm" id="solidColors"></div>
+        </div>
+
+        <div class="pgroup__title pgroup__title--row">
+          <span data-i18n="redact.regions">Marks</span>
+          <span class="badge" id="markCount">0</span>
+        </div>
+        <ul class="marks" id="markList"></ul>
+        <div class="marks__empty" id="marksEmpty" data-i18n="redact.regions.empty"></div>
+        <div class="ratio-line" id="coverRatio"></div>
+        <button class="btn btn--sm btn--block mt-4" id="btnClearMarks" data-i18n="action.clearAll">Clear all</button>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- Mockup                                                          -->
+      <!-- ============================================================== -->
+      <section class="pgroup" data-panel="mockup" hidden>
+        <div class="pgroup__title" data-i18n="mockup.frame">Frame</div>
+        <div class="seg seg--block" id="frameSeg" role="group">
+          <button type="button" data-frame="macos" aria-pressed="true" data-i18n="mockup.frame.macos">Window</button>
+          <button type="button" data-frame="browser" aria-pressed="false" data-i18n="mockup.frame.browser">Browser</button>
+          <button type="button" data-frame="card" aria-pressed="false" data-i18n="mockup.frame.card">Card</button>
+          <button type="button" data-frame="none" aria-pressed="false" data-i18n="mockup.frame.none">None</button>
+        </div>
+
+        <div class="field" id="windowTitleRow">
+          <span class="field-label" data-i18n="mockup.windowTitle">Window title</span>
+          <input class="input" id="windowTitle" data-field="windowTitle" autocomplete="off">
+        </div>
+        <div class="field" id="domainRow" hidden>
+          <span class="field-label" data-i18n="mockup.domain">Address bar text</span>
+          <input class="input" id="domain" data-field="domain" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="pgroup__title" data-i18n="mockup.background">Background</div>
+        <div class="swatches" id="bgSwatches"></div>
+
+        <div class="slider">
+          <div class="slider__head">
+            <span class="field-label" data-i18n="mockup.padding">Padding</span>
+            <output class="slider__out num" id="paddingOut">9%</output>
+          </div>
+          <input type="range" id="padding" min="0" max="22" step="1" value="9">
+        </div>
+        <div class="slider">
+          <div class="slider__head">
+            <span class="field-label" data-i18n="mockup.radius">Corner radius</span>
+            <output class="slider__out num" id="radiusOut">14</output>
+          </div>
+          <input type="range" id="radius" min="0" max="40" step="2" value="14">
+        </div>
+        <div class="slider">
+          <div class="slider__head">
+            <span class="field-label" data-i18n="mockup.shadow">Shadow</span>
+            <output class="slider__out num" id="shadowOut">55</output>
+          </div>
+          <input type="range" id="shadow" min="0" max="100" step="5" value="55">
+        </div>
+
+        <div class="pgroup__title" data-i18n="mockup.watermark">Watermark</div>
+        <div class="field">
+          <input class="input" id="watermarkText" data-field="watermark.text" autocomplete="off" placeholder="© 2026 Apex Craft Lab">
+        </div>
+        <div class="seg seg--block" id="wmStyleSeg" role="group">
+          <button type="button" data-style="none" aria-pressed="false" data-i18n="mockup.watermark.none">None</button>
+          <button type="button" data-style="corner" aria-pressed="true" data-i18n="mockup.watermark.corner">Corner</button>
+          <button type="button" data-style="tile" aria-pressed="false" data-i18n="mockup.watermark.tile">Tiled</button>
+        </div>
+        <div class="field" id="wmPositionRow">
+          <span class="field-label" data-i18n="mockup.watermark.position">Corner</span>
+          <div class="seg seg--grid" id="wmPositionSeg" role="group">
+            <button type="button" data-position="tl" aria-pressed="false" aria-label="Top left">
+              <svg viewBox="0 0 22 16" aria-hidden="true"><rect x="1.5" y="1.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/><rect x="4" y="4" width="6" height="3.2" rx="1" fill="currentColor"/></svg>
+            </button>
+            <button type="button" data-position="tr" aria-pressed="false" aria-label="Top right">
+              <svg viewBox="0 0 22 16" aria-hidden="true"><rect x="1.5" y="1.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/><rect x="12" y="4" width="6" height="3.2" rx="1" fill="currentColor"/></svg>
+            </button>
+            <button type="button" data-position="bl" aria-pressed="false" aria-label="Bottom left">
+              <svg viewBox="0 0 22 16" aria-hidden="true"><rect x="1.5" y="1.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/><rect x="4" y="8.8" width="6" height="3.2" rx="1" fill="currentColor"/></svg>
+            </button>
+            <button type="button" data-position="br" aria-pressed="true" aria-label="Bottom right">
+              <svg viewBox="0 0 22 16" aria-hidden="true"><rect x="1.5" y="1.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/><rect x="12" y="8.8" width="6" height="3.2" rx="1" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="slider">
+          <div class="slider__head">
+            <span class="field-label" data-i18n="mockup.watermark.opacity">Opacity</span>
+            <output class="slider__out num" id="wmOpacityOut">55%</output>
+          </div>
+          <input type="range" id="wmOpacity" min="10" max="100" step="5" value="55">
+        </div>
+        <div class="slider">
+          <div class="slider__head">
+            <span class="field-label" data-i18n="mockup.watermark.size">Size</span>
+            <output class="slider__out num" id="wmSizeOut">3%</output>
+          </div>
+          <input type="range" id="wmSize" min="1.6" max="6.6" step="0.6" value="2.2">
+        </div>
+
+        <div class="pgroup__title pgroup__title--row">
+          <span data-i18n="mockup.preset">Watermark preset</span>
+          <button class="btn btn--sm btn--ghost" id="btnSavePreset" data-i18n="mockup.preset.save">Save preset</button>
+        </div>
+        <div class="preset-row">
+          <select class="select grow" id="presetSelect"><option value="">—</option></select>
+          <button class="icon-btn" id="btnDeletePreset" data-i18n-title="mockup.preset.delete" title="Delete preset" aria-label="Delete preset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>
+          </button>
+        </div>
+        <div class="field__hint" id="creditNote" data-i18n="mockup.creditNote"></div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- ID photo                                                        -->
+      <!-- ============================================================== -->
+      <section class="pgroup" data-panel="id" hidden>
+        <div class="seg seg--block" id="idViewSeg" role="group">
+          <button type="button" data-view="crop" aria-pressed="true" data-i18n="action.cropMode">Crop</button>
+          <button type="button" data-view="sheet" aria-pressed="false" data-i18n="action.sheetMode">Sheet</button>
+        </div>
+
+        <div class="pgroup__title" data-i18n="id.spec">Spec</div>
+        <div class="spec-grid" id="specGrid"></div>
+        <div class="field__hint" id="specMeta"></div>
+        <div class="field__hint" id="resolutionNote"></div>
+
+        <div class="slider" id="idZoomRow">
+          <div class="slider__head">
+            <span class="field-label" data-i18n="id.zoom">Zoom</span>
+            <output class="slider__out num" id="idZoomOut">1.0×</output>
+          </div>
+          <input type="range" id="idZoom" min="1" max="3" step="0.05" value="1">
+        </div>
+        <div class="field__hint" id="idPanHint" data-i18n="id.panHint"></div>
+
+        <div class="row between switch-row">
+          <span class="field-label" data-i18n="id.guides">Guide lines</span>
+          <button class="switch" id="guidesSwitch" role="switch" aria-checked="true" aria-label="Guide lines"></button>
+        </div>
+
+        <div id="sheetGroup">
+          <div class="pgroup__title" data-i18n="id.sheet">Print sheet</div>
+          <div class="seg seg--block" id="paperSeg" role="group"></div>
+          <div class="field__hint" id="sheetMeta"></div>
+          <div class="pgroup__title pgroup__title--row">
+            <span data-i18n="id.sheet.count">Cuts</span>
+          </div>
+          <div class="chips" id="countChips"></div>
+          <div class="row between switch-row">
+            <span class="field-label" data-i18n="id.sheet.cutMarks">Cut marks</span>
+            <button class="switch" id="cutMarksSwitch" role="switch" aria-checked="true" aria-label="Cut marks"></button>
+          </div>
+          <div class="field__hint" data-i18n="id.sheet.cutMarksNote"></div>
+          <div class="field__hint" data-i18n="id.guidesNote"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- Metadata (all modes)                                            -->
+      <!-- ============================================================== -->
+      <section class="pgroup pgroup--exif">
+        <div class="pgroup__title pgroup__title--row">
+          <span data-i18n="exif.title">Hidden metadata</span>
+          <span class="badge" id="exifBadge">—</span>
+        </div>
+        <div class="exif-list" id="exifList"></div>
+        <div class="field__hint" id="exifNote" data-i18n="exif.stripNote"></div>
+        <label class="verify-drop" id="verifyDrop">
+          <span class="verify-drop__title" data-i18n="exif.verify">Check an exported file</span>
+          <span class="verify-drop__hint" data-i18n="exif.verify.hint">Drop a saved file here to confirm nothing is left inside.</span>
+          <span class="verify-drop__result" id="verifyResult"></span>
+          <input type="file" id="verifyFile" accept="image/*" hidden>
+        </label>
+      </section>
+
+    </div>
+
+    <div class="panel__foot">
+      <div class="prostrip">
+        <div class="grow">
+          <strong id="proTitle" data-i18n="pro.title">Free</strong>
+          <div class="field__hint" id="proText"></div>
+        </div>
+        <button class="btn btn--sm" id="btnUpgrade" data-i18n="action.license">License</button>
+      </div>
+    </div>
+  </aside>
+
+  <section class="stage" id="stage" aria-label="Canvas">
+    <div class="stage__bar">
+      <span class="chip chip--static" id="dimsChip">—</span>
+      <span class="chip chip--static" id="metaChip">—</span>
+      <span class="chip chip--static chip--original" id="compareChip" hidden data-i18n="stage.original">Original</span>
+      <span class="stage__bar-spacer"></span>
+      <div class="stage__zoom">
+        <button class="icon-btn" id="btnZoomOut" data-i18n-title="action.zoomOut" title="Zoom out" aria-label="Zoom out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+        </button>
+        <span class="stage__zoom-value num" id="zoomValue">100%</span>
+        <button class="icon-btn" id="btnZoomIn" data-i18n-title="action.zoomIn" title="Zoom in" aria-label="Zoom in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        </button>
+        <button class="btn btn--ghost btn--sm" id="btnFit" data-i18n="action.fit">Fit</button>
+      </div>
+      <button class="btn btn--ghost btn--sm" id="btnOpen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="ico-14"><path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M5 16v3.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V16"/></svg>
+        <span data-i18n="action.openImage">Open image</span>
+      </button>
+      <button class="btn btn--sm" id="btnPrint" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="ico-14"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="1.6"/><path d="M7 17h10v4H7z"/></svg>
+        <span data-i18n="action.print">Print sheet</span>
+      </button>
+    </div>
+
+    <div class="stage__canvas" id="stageCanvas">
+      <div class="canvas-stack" id="canvasStack">
+        <canvas id="preview"></canvas>
+        <canvas id="overlay"></canvas>
+      </div>
+
+      <div class="dropzone" id="dropZone">
+        <div class="dropzone__card">
+          <div class="dropzone__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="m6.5 16 4-4.5 3 3.2 2-2.3 2 3.6"/><circle cx="9" cy="9" r="1.3"/></svg>
+          </div>
+          <div class="dropzone__title" data-i18n="action.openImage">Open image</div>
+          <div class="dropzone__hint" data-i18n="app.localOnly">Runs entirely in this tab</div>
+          <div class="dropzone__actions">
+            <button class="btn btn--primary btn--sm" id="btnPick">
+              <span data-i18n="action.openImage">Open image</span>
+            </button>
+            <button class="btn btn--sm" id="btnSample" data-i18n="action.sample">Load sample photo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage__foot">
+      <span id="stageHint"></span>
+      <span class="stage__keys" id="stageKeys"></span>
+    </div>
+  </section>
+
+</main>
+
+<!-- ====================================================================== -->
+<!-- License                                                                -->
+<!-- ====================================================================== -->
+<div class="scrim" id="licenseScrim" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="licenseTitle">
+    <div class="modal__head">
+      <div class="grow">
+        <div class="modal__title" id="licenseTitle" data-i18n="license.title">License</div>
+        <div class="modal__sub" data-i18n="license.subtitle"></div>
+      </div>
+      <button class="icon-btn" data-close="licenseScrim" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="license-state">
+        <div class="grow">
+          <div class="license-state__label" data-i18n="license.plan">Plan</div>
+          <div class="license-state__value" id="licensePlan">Free</div>
+          <div class="license-state__meta" id="licenseMeta"></div>
+        </div>
+        <span class="badge" id="licenseBadge">FREE</span>
+      </div>
+
+      <div>
+        <div class="pgroup__title" data-i18n="license.features.title">What Pro adds</div>
+        <ul class="feature-list">
+          <li><span class="feature-list__dot"></span><span data-i18n="license.feature.full"></span></li>
+          <li><span class="feature-list__dot"></span><span data-i18n="license.feature.batch"></span></li>
+          <li><span class="feature-list__dot"></span><span data-i18n="license.feature.sheet"></span></li>
+          <li><span class="feature-list__dot"></span><span data-i18n="license.feature.presets"></span></li>
+          <li><span class="feature-list__dot"></span><span data-i18n="license.feature.credit"></span></li>
+        </ul>
+      </div>
+
+      <div class="field">
+        <span class="field-label" data-i18n="license.keyLabel">License key</span>
+        <div class="inline">
+          <input class="input input--mono grow" id="licenseKey" data-i18n-placeholder="license.keyPlaceholder" placeholder="PIXEL-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+          <button class="btn btn--primary" id="btnActivate" data-i18n="license.activate">Activate</button>
+        </div>
+        <div class="field__hint" id="licenseError" style="color:var(--danger-text)"></div>
+      </div>
+
+      <div class="note-box" id="licenseStoreNote" data-i18n="license.storeSoon"></div>
+      <div class="note-box" data-i18n="license.localNote"></div>
+    </div>
+    <div class="modal__foot">
+      <a class="btn btn--ghost btn--sm" href="privacy.html" target="_blank" rel="noopener" data-i18n="app.privacy">Privacy</a>
+      <button class="btn btn--ghost btn--sm" id="btnDeactivate" hidden data-i18n="license.deactivate">Remove from this device</button>
+      <span class="grow"></span>
+      <button class="btn btn--sm btn--primary" id="btnBuy" hidden></button>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- Export                                                                 -->
+<!-- ====================================================================== -->
+<div class="scrim" id="exportScrim" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="modal__head">
+      <div class="grow">
+        <div class="modal__title" id="exportTitle" data-i18n="export.title">Export image</div>
+        <div class="modal__sub" data-i18n="export.subtitle">Rendered in this tab, saved straight to your downloads.</div>
+      </div>
+      <button class="icon-btn" data-close="exportScrim" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="export-grid">
+        <div class="field">
+          <span class="field-label" data-i18n="export.format">Format</span>
+          <div class="seg" id="formatSeg" role="group">
+            <button type="button" data-format="png" aria-pressed="true" data-i18n="export.png">PNG</button>
+            <button type="button" data-format="jpeg" aria-pressed="false" data-i18n="export.jpeg">JPEG</button>
+          </div>
+        </div>
+        <div class="field" id="qualityField" hidden>
+          <div class="slider__head">
+            <span class="field-label" data-i18n="export.quality">Quality</span>
+            <output class="slider__out num" id="qualityOut">92</output>
+          </div>
+          <input type="range" id="quality" min="60" max="100" step="1" value="92">
+        </div>
+      </div>
+
+      <div class="export-facts">
+        <div class="export-fact">
+          <span class="field-label" data-i18n="export.size">Resolution</span>
+          <span class="num" id="exportSize">—</span>
+        </div>
+        <div class="export-fact">
+          <span class="field-label" data-i18n="export.dpi">Print resolution</span>
+          <span class="num" id="exportDpi">—</span>
+        </div>
+        <div class="export-fact">
+          <span class="field-label" data-i18n="export.name">File name</span>
+          <input class="input input--mono" id="exportName" spellcheck="false">
+        </div>
+      </div>
+
+      <div class="note-box" id="exportNote"></div>
+      <div class="note-box note-box--success" id="exportResult" hidden></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--ghost btn--sm" id="btnBatchFromExport" data-i18n="batch.title">Batch privacy</button>
+      <span class="grow"></span>
+      <button class="btn btn--primary" id="btnSaveImage" data-i18n="export.download">Save image</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- Batch                                                                  -->
+<!-- ====================================================================== -->
+<div class="scrim" id="batchScrim" hidden>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="batchTitle">
+    <div class="modal__head">
+      <div class="grow">
+        <div class="modal__title" id="batchTitle" data-i18n="batch.title">Batch privacy</div>
+        <div class="modal__sub" data-i18n="batch.subtitle"></div>
+      </div>
+      <button class="icon-btn" data-close="batchScrim" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="batch-add">
+        <button class="btn btn--sm" id="btnBatchPick" data-i18n="batch.pick">Add files</button>
+        <span class="field__hint" id="batchLimit"></span>
+        <span class="grow"></span>
+        <label class="batch-field">
+          <span class="field-label" data-i18n="batch.watermark">Watermark text</span>
+          <input class="input" id="batchWatermark" data-i18n-placeholder="batch.watermarkPlaceholder" placeholder="Leave empty for none">
+        </label>
+      </div>
+      <ul class="batch-list" id="batchList"></ul>
+      <div class="marks__empty" id="batchEmpty" data-i18n="batch.empty"></div>
+      <div class="note-box" id="batchNote" data-i18n="batch.stripOnly"></div>
+      <div class="note-box note-box--success" id="batchResult" hidden></div>
+    </div>
+    <div class="modal__foot">
+      <span class="grow"></span>
+      <button class="btn btn--primary" id="btnBatchRun" disabled>—</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- Print                                                                  -->
+<!-- ====================================================================== -->
+<div id="printSheet" aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<input type="file" id="fileOpen" accept="image/*" hidden>
+<input type="file" id="fileBatch" accept="image/*" multiple hidden>
+
+<script src="vendor/license.js"></script>
+<script src="vendor/i18n.js"></script>
+<script src="src/config.js"></script>
+<script src="src/strings.js"></script>
+<script src="src/exif.js"></script>
+<script src="src/png.js"></script>
+<script src="src/image.js"></script>
+<script src="src/redact.js"></script>
+<script src="src/mockup.js"></script>
+<script src="src/idphoto.js"></script>
+<script src="src/sheet.js"></script>
+<script src="src/export.js"></script>
+<script src="src/store.js"></script>
+<script src="src/license-gate.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
