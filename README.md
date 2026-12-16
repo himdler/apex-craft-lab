@@ -11,7 +11,7 @@ Store listings point at.
 | `invoice-studio/` | Local Invoice Studio — the app itself, plus `privacy.html` |
 | `research-clipper/privacy.html` | Research Clipper privacy policy (the URL for its Chrome Web Store listing) |
 
-Live: `https://himdler.github.io/apex-craft-lab/`
+Live: `https://apexcraftlab.com/`
 
 ## Source of truth
 

@@ -1,7 +1,7 @@
 # Apex Craft Lab product pages
-# https://himdler.github.io/apex-craft-lab/
+# https://apexcraftlab.com/
 
 User-agent: *
 Allow: /
 
-Sitemap: https://himdler.github.io/apex-craft-lab/sitemap.xml
+Sitemap: https://apexcraftlab.com/sitemap.xml

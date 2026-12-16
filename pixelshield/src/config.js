@@ -15,7 +15,7 @@
     product: Object.freeze({
       name: 'PixelShield Studio',
       studio: 'Apex Craft Lab',
-      siteUrl: 'https://himdler.github.io/apex-craft-lab/',
+      siteUrl: 'https://apexcraftlab.com/',
       version: '1.0.0',
       /** Stamped into the corner of every Free export. */
       credit: 'Made with PixelShield Studio',

@@ -15,7 +15,7 @@
     product: Object.freeze({
       name: 'Local Invoice Studio',
       studio: 'Apex Craft Lab',
-      siteUrl: 'https://himdler.github.io/apex-craft-lab/',
+      siteUrl: 'https://apexcraftlab.com/',
       version: '1.0.0',
       /** Shown in the document footer while the customer is on Free. */
       credit: 'Made with Local Invoice Studio · Apex Craft Lab',
