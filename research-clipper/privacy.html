@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Privacy Policy — Research Clipper</title>
+    <style>
+      :root {
+        --bg: #0a0b0d;
+        --surface: #14161a;
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #f2f4f7;
+        --muted: #a8b0bd;
+        --dim: #737c8a;
+        --accent: #a9b4ff;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #fbfbfc;
+          --surface: #ffffff;
+          --border: rgba(15, 23, 42, 0.12);
+          --text: #10131a;
+          --muted: #4b5563;
+          --dim: #6b7480;
+          --accent: #4338ca;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+          "Pretendard", "Noto Sans KR", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 64px 24px 96px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 0.01em;
+      }
+      .brand span { color: var(--muted); font-weight: 500; }
+      h1 {
+        margin: 28px 0 6px;
+        font-size: 32px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      .updated { margin: 0 0 36px; color: var(--dim); font-size: 13px; }
+      h2 {
+        margin: 40px 0 12px;
+        font-size: 19px;
+        letter-spacing: -0.01em;
+      }
+      h3 { margin: 24px 0 8px; font-size: 15px; }
+      p, li { color: var(--muted); }
+      strong { color: var(--text); font-weight: 600; }
+      a { color: var(--accent); }
+      ul { padding-left: 1.2em; }
+      li { margin: 6px 0; }
+      .card {
+        margin: 24px 0;
+        padding: 18px 20px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+      }
+      .card p:first-child { margin-top: 0; }
+      .card p:last-child { margin-bottom: 0; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 14px 0 8px;
+        font-size: 13.5px;
+      }
+      th, td {
+        text-align: left;
+        vertical-align: top;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+      }
+      th { color: var(--text); font-weight: 600; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+      code {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 0.9em;
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: rgba(127, 127, 127, 0.14);
+        color: var(--text);
+      }
+      hr { border: none; border-top: 1px solid var(--border); margin: 48px 0 32px; }
+      footer { margin-top: 48px; color: var(--dim); font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">Research Clipper <span>· Apex Craft Lab</span></div>
+
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: 16 December 2026</p>
+
+      <div class="card">
+        <p>
+          <strong>There is no server.</strong> Research Clipper clips the page or AI
+          conversation you are looking at into Markdown and keeps it in your own
+          browser. Apex Craft Lab operates no backend for this extension: nothing you
+          clip is uploaded, transmitted, or stored anywhere except your Chrome profile.
+        </p>
+        <p>
+          <strong>One network request exists.</strong> When you press <em>Activate</em>,
+          the licence key you typed is sent to the store that sold it (Polar or Gumroad)
+          to check that it is valid. Nothing else is sent, and never automatically.
+        </p>
+      </div>
+
+      <h2>What the extension stores, and where</h2>
+      <p>
+        Everything is kept in <code>chrome.storage.local</code> inside your Chrome
+        profile. It is not synced to your Google account — the extension does not
+        request <code>storage.sync</code>.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Storage key</th><th>What it holds</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>clipper.library.v1</code></td>
+            <td>Your clips, highlights and notes: title, URL, site name, author, publication date, capture time, Markdown body, tags, note, and for AI conversations the message roles and text.</td>
+          </tr>
+          <tr>
+            <td><code>clipper.settings.v1</code></td>
+            <td>Export settings: template preset, a custom front-matter template if you wrote one, the AI-chat role style, and whether the credit line is shown.</td>
+          </tr>
+          <tr><td><code>studio.theme</code></td><td><code>dark</code> or <code>light</code>.</td></tr>
+          <tr><td><code>studio.locale</code></td><td><code>en</code> or <code>ko</code>, if you picked a language.</td></tr>
+          <tr>
+            <td><code>studio.license.v1</code></td>
+            <td>The cached licence verdict: store, a hash of the key (not the key), the masked last four characters, the plan, the customer email the store returned, and the check timestamps.</td>
+          </tr>
+          <tr>
+            <td><code>studio.install.v1</code></td>
+            <td>A random per-install value used to sign the licence cache so a hand-edited cache fails the check.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Uninstalling the extension, or clearing its data in <code>chrome://extensions</code>,
+        deletes all of it. There is no other copy.
+      </p>
+
+      <h2>What each permission is for</h2>
+      <table>
+        <thead>
+          <tr><th>Permission</th><th>Why it is needed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>activeTab</code></td><td>Granted only when you click the toolbar icon. It lets the extension read the page you are on, and only that page, until you click again.</td></tr>
+          <tr><td><code>scripting</code></td><td>To run the read-only extractor and the highlight painter in that page.</td></tr>
+          <tr><td><code>storage</code></td><td>To keep the library, the settings and the cached licence on your device.</td></tr>
+          <tr>
+            <td>Optional host permission for <code>https://api.polar.sh/*</code> or <code>https://api.gumroad.com/*</code></td>
+            <td>Requested only at the moment you press <em>Activate</em>, only for the store you choose. No host permission is requested at install.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        There is no <code>tabs</code> permission, no <code>&lt;all_urls&gt;</code>, no
+        history, bookmarks or downloads permission, and no <code>webRequest</code>.
+      </p>
+
+      <h2>What the extension reads from a page</h2>
+      <p>Only when you open the popup or press a button in it:</p>
+      <ul>
+        <li>The URL, title, metadata (author, publication date, site name, canonical URL), the visible text, and the structure needed to rebuild it as Markdown.</li>
+        <li>If you have a text selection, the selected text and the surrounding words used as anchors so a highlight can be found again on your next visit.</li>
+        <li>The page is read through a <strong>clone</strong> of its body. The extension does not modify the page, except to draw a highlight you asked it to save.</li>
+      </ul>
+      <p>This reading happens on your device. No page content is sent anywhere.</p>
+
+      <h2>Limited Use</h2>
+      <p>
+        The use of information received through Chrome extension APIs adheres to the
+        <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>,
+        including the Limited Use requirements.
+      </p>
+      <p>
+        In plain words: page content is read only to produce the clip you asked for, kept
+        only on your device, never used for advertising, profiling, creditworthiness or
+        lending, and never transferred to anyone. Apex Craft Lab has no server and no
+        collection pipeline, so the narrow exceptions the policy allows — legal
+        obligation, security investigation, a merger — have nothing to apply to.
+      </p>
+
+      <h2>Children</h2>
+      <p>The extension is not directed at children under 13 and collects no personal information from anyone.</p>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li><strong>Delete one item</strong>: open the library, select the item, press the trash icon.</li>
+        <li><strong>Delete everything</strong>: remove the extension in <code>chrome://extensions</code>.</li>
+        <li><strong>Avoid the licence check entirely</strong>: do not activate a key. The free tier never contacts the network.</li>
+      </ul>
+
+      <h2>Changes</h2>
+      <p>
+        If a future version stores something new, this page will say so before that
+        version ships, and the extension's version history on the Chrome Web Store will
+        record it. The date at the top is the date of the last substantive change.
+      </p>
+
+      <h2>Contact</h2>
+      <p>Apex Craft Lab — <a href="mailto:himdler@gmail.com">himdler@gmail.com</a></p>
+
+      <hr />
+
+      <h2>한국어 요약</h2>
+      <p><strong>최종 수정: 2026년 12월 16일</strong></p>
+      <p>
+        리서치 클리퍼는 보고 있는 웹 페이지나 AI 대화를 Markdown으로 잘라 내 브라우저에
+        보관하는 Chrome 확장 프로그램입니다.
+      </p>
+      <ul>
+        <li><strong>서버가 없습니다.</strong> Apex Craft Lab은 이 확장을 위한 백엔드를 운영하지 않습니다. 클립한 내용은 어디에도 업로드되지 않고 내 Chrome 프로필 안에만 남습니다.</li>
+        <li><strong>계정·분석·추적·원격 코드가 없습니다.</strong></li>
+        <li><strong>네트워크 요청은 하나뿐입니다.</strong> 라이선스 화면에서 <em>활성화</em>를 누를 때 입력한 키를 키를 판매한 스토어(Polar 또는 Gumroad)로 보내 유효한지 확인합니다. 그 외에는 아무것도 보내지 않으며 자동으로 보내지도 않습니다.</li>
+      </ul>
+      <p>
+        <strong>저장하는 것</strong>: <code>clipper.library.v1</code>(클립·하이라이트·메모의
+        제목, URL, 사이트명, 작성자, 작성일, 캡처 시각, Markdown 본문, 태그, 메모, AI 대화의
+        역할과 본문), <code>clipper.settings.v1</code>(내보내기 템플릿·역할 표기·크레딧 설정),
+        <code>studio.theme</code>, <code>studio.locale</code>, <code>studio.license.v1</code>(라이선스
+        판정 결과와 키의 해시, 마지막 4자리), <code>studio.install.v1</code>(설치별 서명
+        비밀값). 모두 <code>chrome.storage.local</code>에만 있고 Google 계정과 동기화되지
+        않습니다. 확장을 삭제하면 전부 사라집니다.
+      </p>
+      <p>
+        <strong>권한</strong>: <code>activeTab</code>(아이콘을 누를 때 그 페이지만 읽기),
+        <code>scripting</code>(읽기 전용 추출기와 하이라이트 표시 실행), <code>storage</code>(내
+        기기에 보관). 라이선스 스토어의 호스트 권한은 <em>활성화</em>를 누르는 순간에만
+        요청하며, 설치 시에는 아무 호스트 권한도 요청하지 않습니다.
+      </p>
+      <p>
+        <strong>Limited Use</strong>: Chrome 웹 스토어 사용자 데이터 정책과 Limited Use
+        요구사항을 준수합니다. 페이지 내용은 요청한 클립을 만들기 위해서만 읽고, 내
+        기기에만 보관하며, 광고·프로파일링·신용 평가에 쓰지 않고, 누구에게도 이전하지
+        않습니다.
+      </p>
+      <p><strong>문의</strong>: himdler@gmail.com</p>
+
+      <footer>© 2026 Apex Craft Lab · Research Clipper</footer>
+    </main>
+  </body>
+</html>
