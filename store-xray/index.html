@@ -1,0 +1,339 @@
+<!doctype html>
+<!--
+  Shopify Store X-ray — product page
+  ==========================================================================
+  Static, self-contained landing page for the Chrome extension. No external
+  stylesheet, font, script or image beyond the screenshots next to this file.
+  Purpose: a crawlable page the store listing and directories can point at,
+  with the same claims the extension makes in the product itself.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Shopify Store X-ray — see which apps a store runs, with evidence</title>
+    <meta
+      name="description"
+      content="A Chrome extension that shows what any Shopify storefront is built with: detected apps and tracking pixels with the evidence behind each one, theme, catalog size, price spread and a health score. No account, no server, nothing sent anywhere."
+    />
+    <link rel="canonical" href="https://himdler.github.io/apex-craft-lab/store-xray/" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Apex Craft Lab" />
+    <meta property="og:title" content="Shopify Store X-ray" />
+    <meta
+      property="og:description"
+      content="Which apps and pixels does this Shopify store run? Every detection comes with the script, cookie or DOM marker behind it."
+    />
+    <meta property="og:url" content="https://himdler.github.io/apex-craft-lab/store-xray/" />
+    <meta property="og:image" content="https://himdler.github.io/apex-craft-lab/store-xray/01-overview-health-score.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shopify Store X-ray" />
+    <meta
+      name="twitter:description"
+      content="See the apps, pixels and theme behind any Shopify store — with the evidence for each detection."
+    />
+    <meta name="twitter:image" content="https://himdler.github.io/apex-craft-lab/store-xray/01-overview-health-score.png" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b7bff'/%3E%3Cpath d='M20 44 32 20 44 44' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='39' r='3' fill='white'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --canvas: #0b0d12;
+        --surface: #12151d;
+        --border: #262b38;
+        --text: #e8ebf2;
+        --text-2: #b3bacb;
+        --text-3: #8992a7;
+        --accent: #a9b4ff;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --canvas: #f7f8fb;
+          --surface: #ffffff;
+          --border: #e2e6ef;
+          --text: #141821;
+          --text-2: #454e60;
+          --text-3: #6b7488;
+          --accent: #4338ca;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 40px 20px 96px;
+        background: var(--canvas);
+        color: var(--text);
+        font: 16px/1.68 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main { max-width: 760px; margin: 0 auto; }
+      a { color: var(--accent); text-underline-offset: 2px; }
+      a:hover { text-decoration-thickness: 2px; }
+      .brand {
+        display: flex; align-items: center; gap: 10px;
+        color: var(--text-2); font-size: 13px; letter-spacing: 0.02em; text-transform: uppercase;
+      }
+      .brand svg { width: 18px; height: 18px; color: var(--accent); }
+      h1 {
+        margin: 22px 0 12px; font-size: 38px; line-height: 1.15; letter-spacing: -0.025em;
+      }
+      .lede { font-size: 19px; line-height: 1.6; color: var(--text-2); margin: 0 0 24px; }
+      .cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 26px 0 8px; }
+      .btn {
+        display: inline-block; padding: 12px 20px; border-radius: 10px;
+        font-size: 15px; font-weight: 600; text-decoration: none;
+        border: 1px solid var(--border); color: var(--text);
+      }
+      .btn--primary { background: var(--accent); border-color: var(--accent); color: #0b0d12; }
+      .btn--primary:hover { text-decoration: none; filter: brightness(1.06); }
+      .fineprint { color: var(--text-3); font-size: 13px; margin: 0; }
+      figure { margin: 30px 0; }
+      figure img {
+        width: 100%; height: auto; display: block;
+        border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+      }
+      figcaption { color: var(--text-3); font-size: 13px; margin-top: 8px; }
+      h2 { margin: 44px 0 12px; font-size: 22px; letter-spacing: -0.015em; }
+      h3 { margin: 26px 0 6px; font-size: 16px; }
+      p { color: var(--text-2); }
+      table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
+      th, td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { color: var(--text-3); font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; }
+      td { color: var(--text-2); }
+      ul { color: var(--text-2); padding-left: 20px; }
+      li { margin: 5px 0; }
+      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 18px 0; }
+      .panel { padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+      .panel h3 { margin-top: 0; }
+      .panel ul { margin-bottom: 0; }
+      .pill {
+        display: inline-block; padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px;
+        color: var(--text-3); font-size: 12px; letter-spacing: 0.02em;
+      }
+      details { border-bottom: 1px solid var(--border); padding: 14px 0; }
+      summary { cursor: pointer; font-weight: 600; color: var(--text); }
+      details p { margin: 8px 0 0; }
+      footer {
+        margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--border);
+        color: var(--text-3); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 18px;
+      }
+      @media (max-width: 620px) {
+        h1 { font-size: 30px; }
+        .lede { font-size: 17px; }
+        .cols { grid-template-columns: 1fr; }
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Shopify Store X-ray",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Shopify store analyzer",
+        "operatingSystem": "Chrome 102+",
+        "url": "https://himdler.github.io/apex-craft-lab/store-xray/",
+        "description": "Chrome extension that shows which apps and tracking pixels a Shopify storefront loads, with the evidence behind each detection, plus theme, catalog size, price spread and a health score out of 100. No account, no server, no upload.",
+        "featureList": [
+          "App and tracking-pixel detection with evidence (CDN script, JS global, cookie, DOM marker)",
+          "Store health score out of 100",
+          "Catalog size, price spread, sold-out rate",
+          "Product catalog table with CSV export (Pro)"
+        ],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Full scan: health score, app detection with evidence, product table."
+          },
+          {
+            "@type": "Offer",
+            "name": "Store X-ray Pro (lifetime)",
+            "price": "29",
+            "priceCurrency": "USD",
+            "description": "One-time licence: CSV export of the catalog and saved scan history.",
+            "url": "https://buy.polar.sh/polar_cl_3rn5ZWMduY3pJdHpbGXoTjBPC9weImJnscz400rCSkr"
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Apex Craft Lab",
+          "url": "https://himdler.github.io/apex-craft-lab/"
+        },
+        "downloadUrl": "https://chromewebstore.google.com/detail/ebniomeenkkocnmmfkbglckcednbecgm",
+        "privacyPolicy": "https://himdler.github.io/apex-craft-lab/store-xray/privacy.html"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the store owner know I looked?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. X-ray reads the same public HTML, scripts and /products.json response that any visitor's browser receives, with no login and no scraping account. There is no request the store owner can attribute to you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you know which apps a store has installed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A storefront cannot list its apps, but apps leave artefacts: a script on the vendor's CDN, a JS global, a first-party cookie, a DOM marker. X-ray looks for those and weights them (3 for CDN, global or cookie, 2 for DOM, 1 for a plain string), then shows the exact artefact for every detection so it can be checked."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it send anything to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The extension asks for activeTab, scripting and storage only. Scan results stay in the tab and in your own browser storage; the only outbound request in the product is a licence key being validated when you activate Pro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need my own Shopify store?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It works on any public Shopify storefront and needs no store account, no API key and no partner access. Stores that block /products.json simply show no catalog numbers — the app says so instead of estimating."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 2.5 17 16.5H3L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="M6.8 12.6h6.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <span>Apex Craft Lab</span>
+      </div>
+
+      <h1>See the apps behind any Shopify store.</h1>
+      <p class="lede">
+        X-ray reads the fingerprints Shopify apps leave — vendor CDN scripts, JS globals, cookies, DOM
+        widgets — and shows every detection with the evidence attached. Plus theme, catalog size, price
+        spread and a health score out of 100.
+      </p>
+      <span class="pill">Chrome extension</span>
+      <span class="pill">Free · Pro $29 once</span>
+
+      <div class="cta">
+        <a class="btn btn--primary" href="https://chromewebstore.google.com/detail/ebniomeenkkocnmmfkbglckcednbecgm">Add to Chrome — free</a>
+        <a class="btn" href="https://buy.polar.sh/polar_cl_3rn5ZWMduY3pJdHpbGXoTjBPC9weImJnscz400rCSkr">Pro licence · $29 once</a>
+      </div>
+      <p class="fineprint">No account. No server. Nothing sent anywhere. Works on any public storefront.</p>
+
+      <figure>
+        <img src="01-overview-health-score.png" width="1280" height="800" alt="Overview tab: store health score out of 100, price distribution and findings ranked by revenue impact." />
+        <figcaption>Overview — health score out of 100 from seven weighted checks, the price spread, and what to fix first.</figcaption>
+      </figure>
+
+      <h2>Three tabs, one click</h2>
+      <table>
+        <tr><th>Tab</th><th>What you get</th></tr>
+        <tr>
+          <td><strong>Overview</strong></td>
+          <td>Health score out of 100, price distribution histogram, six objective store signals, findings ordered by revenue impact.</td>
+        </tr>
+        <tr>
+          <td><strong>Apps</strong></td>
+          <td>Every app and pixel detected, grouped into ten stacks, each with a confidence level and the exact script, global, cookie or DOM marker behind it.</td>
+        </tr>
+        <tr>
+          <td><strong>Products</strong></td>
+          <td>The store's public <code>/products.json</code> catalog: product count, median price, sale rate, sold-out rate, a sortable table and CSV export.</td>
+        </tr>
+      </table>
+
+      <figure>
+        <img src="02-apps-detection-evidence.png" width="1280" height="800" alt="Apps tab: each detected app with its confidence level and the script, cookie or DOM marker that produced it." />
+        <figcaption>Apps — open any row and you see why it was detected. If the evidence is weak, the confidence says so.</figcaption>
+      </figure>
+
+      <h2>Why the detection can be checked</h2>
+      <p>
+        A storefront cannot tell you which apps another store installed. The apps themselves leave
+        artefacts, and X-ray scores them instead of guessing:
+      </p>
+      <table>
+        <tr><th>Evidence</th><th>Weight</th><th>Example</th></tr>
+        <tr><td>Script on the vendor's CDN</td><td>3</td><td><code>static.klaviyo.com/onsite/js/klaviyo.js</code></td></tr>
+        <tr><td>JS global the app defines</td><td>3</td><td><code>window._learnq</code></td></tr>
+        <tr><td>First-party cookie it sets</td><td>3</td><td><code>__kla_id</code></td></tr>
+        <tr><td>DOM marker the widget paints</td><td>2</td><td><code>.jdgm-widget</code></td></tr>
+        <tr><td>String in the page HTML</td><td>1</td><td>the vendor's name inside inline JS</td></tr>
+      </table>
+
+      <figure>
+        <img src="04-products-csv-export.png" width="1280" height="800" alt="Products tab with the catalog table and CSV export." />
+        <figcaption>Products — sorted, filtered, exported. This is the part agencies pay for.</figcaption>
+      </figure>
+
+      <h2>Free and Pro</h2>
+      <div class="cols">
+        <div class="panel">
+          <h3>Free</h3>
+          <ul>
+            <li>Full scan of any storefront</li>
+            <li>Health score and findings</li>
+            <li>App detection with evidence</li>
+            <li>Product table, sortable</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Pro — $29 once</h3>
+          <ul>
+            <li>CSV export of the catalog</li>
+            <li>Saved scan history</li>
+            <li>Lifetime licence, no subscription</li>
+            <li>Activates on up to 5 machines</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Limits we would rather say out loud</h2>
+      <ul>
+        <li>Stores that block <code>/products.json</code> show no catalog numbers. The app says so; it does not estimate.</li>
+        <li>Apps that only load after checkout, or behind a consent wall, cannot be seen from the storefront.</li>
+        <li>It is not a spy tool: no revenue figures, no traffic numbers, no customer data — only what a public page already reveals.</li>
+      </ul>
+
+      <h2>Questions</h2>
+      <details>
+        <summary>Does the store owner know I looked?</summary>
+        <p>No. X-ray reads the same public HTML, scripts and <code>/products.json</code> response any visitor receives, with no login and no scraping account.</p>
+      </details>
+      <details>
+        <summary>How do you know which apps a store has installed?</summary>
+        <p>By the artefacts each vendor ships — see the evidence table above. Every detection shows the exact one that fired.</p>
+      </details>
+      <details>
+        <summary>Does it send anything to a server?</summary>
+        <p>No. Permissions are <code>activeTab</code>, <code>scripting</code> and <code>storage</code>. Results stay in the tab and in your browser storage; the only outbound request is a licence key when you activate Pro.</p>
+      </details>
+      <details>
+        <summary>Do I need my own Shopify store?</summary>
+        <p>No store, no API key, no partner access. Open any public storefront and click the icon.</p>
+      </details>
+
+      <footer>
+        <a href="../">All Apex Craft Lab tools</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="https://chromewebstore.google.com/detail/ebniomeenkkocnmmfkbglckcednbecgm">Chrome Web Store</a>
+        <a href="mailto:himdler@gmail.com">himdler@gmail.com</a>
+      </footer>
+    </main>
+  </body>
+</html>

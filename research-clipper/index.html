@@ -1,0 +1,346 @@
+<!doctype html>
+<!--
+  Research Clipper — product page
+  ==========================================================================
+  Static, self-contained landing page for the Chrome extension. No external
+  stylesheet, font, script or image beyond the screenshots next to this file.
+
+  TODO(release): the Chrome Web Store item (cgpphhpfgoocjedhjloengplpfiehoee)
+  was submitted for review on 2026-12-16 and is not public yet. When it goes
+  live, replace the .pending block below with the usual primary button:
+
+    <a class="btn btn--primary"
+       href="https://chromewebstore.google.com/detail/cgpphhpfgoocjedhjloengplpfiehoee">
+      Add to Chrome — free</a>
+
+  Nothing else on this page has to change.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Research Clipper — save pages and AI chats as clean Markdown</title>
+    <meta
+      name="description"
+      content="A Chrome extension that turns the page or AI conversation you are reading into clean Markdown — headings, tables, code and quotes kept, navigation dropped — and keeps every clip in a library that never leaves your browser. Obsidian and Notion front matter, batch export."
+    />
+    <link rel="canonical" href="https://himdler.github.io/apex-craft-lab/research-clipper/" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Apex Craft Lab" />
+    <meta property="og:title" content="Research Clipper" />
+    <meta
+      property="og:description"
+      content="Pages and AI conversations into Markdown that keeps its tables, code and speaker roles — stored in your browser, never on a server."
+    />
+    <meta property="og:url" content="https://himdler.github.io/apex-craft-lab/research-clipper/" />
+    <meta property="og:image" content="https://himdler.github.io/apex-craft-lab/research-clipper/01-capture-article.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Research Clipper" />
+    <meta
+      name="twitter:description"
+      content="Clip a page or a ChatGPT/Claude/Gemini/Perplexity chat into clean Markdown. Library lives in your browser."
+    />
+    <meta name="twitter:image" content="https://himdler.github.io/apex-craft-lab/research-clipper/01-capture-article.png" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b7bff'/%3E%3Cpath d='M20 44 32 20 44 44' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='39' r='3' fill='white'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --canvas: #0b0d12;
+        --surface: #12151d;
+        --border: #262b38;
+        --text: #e8ebf2;
+        --text-2: #b3bacb;
+        --text-3: #8992a7;
+        --accent: #a9b4ff;
+        --warn: #f0c674;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --canvas: #f7f8fb;
+          --surface: #ffffff;
+          --border: #e2e6ef;
+          --text: #141821;
+          --text-2: #454e60;
+          --text-3: #6b7488;
+          --accent: #4338ca;
+          --warn: #8a5a00;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 40px 20px 96px;
+        background: var(--canvas);
+        color: var(--text);
+        font: 16px/1.68 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main { max-width: 760px; margin: 0 auto; }
+      a { color: var(--accent); text-underline-offset: 2px; }
+      a:hover { text-decoration-thickness: 2px; }
+      .brand {
+        display: flex; align-items: center; gap: 10px;
+        color: var(--text-2); font-size: 13px; letter-spacing: 0.02em; text-transform: uppercase;
+      }
+      .brand svg { width: 18px; height: 18px; color: var(--accent); }
+      h1 { margin: 22px 0 12px; font-size: 38px; line-height: 1.15; letter-spacing: -0.025em; }
+      .lede { font-size: 19px; line-height: 1.6; color: var(--text-2); margin: 0 0 24px; }
+      .cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 26px 0 8px; }
+      .btn {
+        display: inline-block; padding: 12px 20px; border-radius: 10px;
+        font-size: 15px; font-weight: 600; text-decoration: none;
+        border: 1px solid var(--border); color: var(--text);
+      }
+      .btn--primary { background: var(--accent); border-color: var(--accent); color: #0b0d12; }
+      .btn--primary:hover { text-decoration: none; filter: brightness(1.06); }
+      .btn--pending {
+        border-style: dashed; color: var(--text-3); cursor: not-allowed; background: transparent;
+      }
+      .note {
+        margin: 10px 0 0; padding: 12px 16px; border-left: 2px solid var(--warn);
+        background: var(--surface); border-radius: 0 8px 8px 0;
+        font-size: 14px; color: var(--text-2);
+      }
+      .fineprint { color: var(--text-3); font-size: 13px; margin: 10px 0 0; }
+      figure { margin: 30px 0; }
+      figure img {
+        width: 100%; height: auto; display: block;
+        border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+      }
+      figcaption { color: var(--text-3); font-size: 13px; margin-top: 8px; }
+      h2 { margin: 44px 0 12px; font-size: 22px; letter-spacing: -0.015em; }
+      h3 { margin: 0 0 8px; font-size: 16px; }
+      p { color: var(--text-2); }
+      code {
+        font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        padding: 1px 5px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border);
+      }
+      table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
+      th, td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { color: var(--text-3); font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; }
+      td { color: var(--text-2); }
+      ul { color: var(--text-2); padding-left: 20px; }
+      li { margin: 5px 0; }
+      ol { color: var(--text-2); padding-left: 20px; }
+      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 18px 0; }
+      .panel { padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+      .panel ul { margin-bottom: 0; }
+      .pill {
+        display: inline-block; padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px;
+        color: var(--text-3); font-size: 12px; letter-spacing: 0.02em;
+      }
+      details { border-bottom: 1px solid var(--border); padding: 14px 0; }
+      summary { cursor: pointer; font-weight: 600; color: var(--text); }
+      details p { margin: 8px 0 0; }
+      footer {
+        margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--border);
+        color: var(--text-3); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 18px;
+      }
+      @media (max-width: 620px) {
+        h1 { font-size: 30px; }
+        .lede { font-size: 17px; }
+        .cols { grid-template-columns: 1fr; }
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Research Clipper",
+        "applicationCategory": "ProductivityApplication",
+        "applicationSubCategory": "Web clipper for Markdown notes",
+        "operatingSystem": "Chrome 102+",
+        "url": "https://himdler.github.io/apex-craft-lab/research-clipper/",
+        "description": "Chrome extension that turns an article or an AI conversation into clean Markdown (headings, tables, code, quotes, speaker roles), keeps every clip, highlight and note in a library inside the browser, and exports to Obsidian or Notion with front matter.",
+        "featureList": [
+          "Article and selection clipping to Markdown",
+          "ChatGPT, Claude, Gemini and Perplexity conversations with speaker roles kept",
+          "In-browser library with search, tags, highlights and notes",
+          "Obsidian and Notion front matter, batch Markdown / ZIP / JSON export (Pro)"
+        ],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Capture, library, search and single-item export."
+          },
+          {
+            "@type": "Offer",
+            "name": "Research Clipper Pro (lifetime)",
+            "price": "19",
+            "priceCurrency": "USD",
+            "description": "One-time licence: batch export, custom front-matter templates, unlimited retention.",
+            "url": "https://buy.polar.sh/polar_cl_AXK0HI0nvOVlVoWQGr9L7VgejAgHJ2XwwriaI0r7Gq9"
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Apex Craft Lab",
+          "url": "https://himdler.github.io/apex-craft-lab/"
+        },
+        "privacyPolicy": "https://himdler.github.io/apex-craft-lab/research-clipper/privacy.html"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which AI chats can it save?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ChatGPT, Claude, Gemini and Perplexity, with the speaker roles kept so a saved conversation still reads as a conversation. Each site has its own extractor, so a redesign is a small fix rather than a rewrite."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are my clips stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In your browser's own extension storage, on your machine. There is no backend and no account. You can export everything as Markdown, ZIP or JSON at any time, and removing the extension removes the library."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work with Obsidian and Notion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Exports are plain Markdown files with YAML front matter you can shape (title, source URL, captured date, tags), so they drop into an Obsidian vault or import into Notion without reformatting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What permissions does it need?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "activeTab, scripting and storage. It reads the page only when you press the shortcut or the toolbar icon, and the only outbound request in the product is a licence key being validated when you activate Pro."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 2.5 17 16.5H3L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="M6.8 12.6h6.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <span>Apex Craft Lab</span>
+      </div>
+
+      <h1>Pages and AI chats into Markdown you can keep.</h1>
+      <p class="lede">
+        Copy a ChatGPT answer into Obsidian and you get broken tables and no speaker roles. Copy an
+        article and you get the cookie banner. Research Clipper builds the document first — headings,
+        tables, code, quotes, who said what — then writes Markdown from it.
+      </p>
+      <span class="pill">Chrome extension</span>
+      <span class="pill">Free · Pro $19 once</span>
+
+      <div class="cta">
+        <span class="btn btn--pending" aria-disabled="true">Chrome Web Store — in review</span>
+        <a class="btn" href="mailto:himdler@gmail.com?subject=Research%20Clipper%20—%20tell%20me%20when%20it%27s%20live">Tell me when it's live</a>
+      </div>
+      <p class="note">
+        The extension was submitted to the Chrome Web Store for review on 16 December 2026. Until it is
+        approved, the store link is not live — everything below is what the build already does, with
+        screenshots from the submitted version.
+      </p>
+
+      <figure>
+        <img src="01-capture-article.png" width="1280" height="800" alt="Clipping an article: the popup shows the page title, word count and a Markdown preview with headings and code kept." />
+        <figcaption>Clip a page — headings, tables, code and quotes survive; navigation and ads do not.</figcaption>
+      </figure>
+
+      <h2>What it does</h2>
+      <table>
+        <tr><th>Step</th><th>Result</th></tr>
+        <tr><td>Clip a page</td><td>Markdown with tables, code, quotes and metadata (source URL, captured date, word count).</td></tr>
+        <tr><td>Clip a chat</td><td>ChatGPT, Claude, Gemini and Perplexity conversations with roles kept.</td></tr>
+        <tr><td>Highlight</td><td>A passage on the page with your note and tags, stored next to the clip.</td></tr>
+        <tr><td>Export</td><td>Obsidian or Notion front matter, one item or a batch, Markdown / ZIP / JSON.</td></tr>
+      </table>
+
+      <figure>
+        <img src="02-ai-conversation.png" width="1280" height="800" alt="An AI conversation clipped with speaker roles, code blocks and a table preserved." />
+        <figcaption>AI conversations — the part other clippers miss. Roles and code blocks make a saved chat readable a month later.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="03-library.png" width="1280" height="800" alt="The library page with search across all clips, tags and highlight counts." />
+        <figcaption>The library lives inside the extension: search everything, tag it, open a clip without leaving the browser.</figcaption>
+      </figure>
+
+      <h2>How it works</h2>
+      <ol>
+        <li>Press <code>Alt+Shift+C</code> (or click the toolbar icon) on the page you are reading.</li>
+        <li>Choose article, selection or chat. The popup shows the Markdown before you save it.</li>
+        <li>Save. It goes into the library with tags and a source line.</li>
+        <li>Export one clip, or the whole library, as Markdown, ZIP or JSON with the front matter you want.</li>
+      </ol>
+
+      <h2>Free and Pro</h2>
+      <div class="cols">
+        <div class="panel">
+          <h3>Free</h3>
+          <ul>
+            <li>Capture pages, selections and chats</li>
+            <li>Library with search and tags</li>
+            <li>Single-item Markdown export</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Pro — $19 once</h3>
+          <ul>
+            <li>Batch export: Markdown, ZIP, JSON</li>
+            <li>Custom Obsidian / Notion front matter</li>
+            <li>Unlimited retention</li>
+            <li>Lifetime licence, no subscription</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Limits we would rather say out loud</h2>
+      <ul>
+        <li>Pages that render the article inside an iframe, or behind a paywall the page will not load, are not extracted.</li>
+        <li>When an AI chat UI changes its DOM, that extractor needs a small update. Captures made before the change stay in the library.</li>
+        <li>It is a clipper, not a sync service: the library is per browser profile. Export before you switch machines.</li>
+      </ul>
+
+      <h2>Questions</h2>
+      <details>
+        <summary>Which AI chats can it save?</summary>
+        <p>ChatGPT, Claude, Gemini and Perplexity, with speaker roles kept. Each site has its own extractor, so a redesign is a small fix.</p>
+      </details>
+      <details>
+        <summary>Where are my clips stored?</summary>
+        <p>In your browser's extension storage, on your machine. No backend, no account. Export everything as Markdown, ZIP or JSON whenever you like; removing the extension removes the library.</p>
+      </details>
+      <details>
+        <summary>Does it work with Obsidian and Notion?</summary>
+        <p>Exports are plain Markdown with YAML front matter (title, source URL, captured date, tags), so they drop into a vault or import into Notion without reformatting.</p>
+      </details>
+      <details>
+        <summary>What permissions does it need?</summary>
+        <p><code>activeTab</code>, <code>scripting</code> and <code>storage</code>. It reads a page only when you ask it to, and the only outbound request is a licence key when you activate Pro.</p>
+      </details>
+
+      <footer>
+        <a href="../">All Apex Craft Lab tools</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="mailto:himdler@gmail.com">himdler@gmail.com</a>
+      </footer>
+    </main>
+  </body>
+</html>

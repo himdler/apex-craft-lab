@@ -3,8 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Local Invoice Studio — Apex Craft Lab</title>
+<title>Local Invoice Studio — invoice &amp; 거래명세표 generator, no sign-up</title>
 <meta name="description" content="A local-first invoice studio: real A4/Letter paper preview, four templates, five currencies, VAT or sales tax, and a clean PDF. Nothing leaves your device.">
+<link rel="canonical" href="https://himdler.github.io/apex-craft-lab/invoice-studio/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apex Craft Lab">
+<meta property="og:title" content="Local Invoice Studio">
+<meta property="og:description" content="Write an invoice or a Korean 거래명세표 in the browser and print it to PDF. No account, no upload — everything stays on your machine.">
+<meta property="og:url" content="https://himdler.github.io/apex-craft-lab/invoice-studio/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Local Invoice Studio">
+<meta name="twitter:description" content="Invoices and Korean 거래명세표 that never leave your browser. Free, Pro $19 once.">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Local Invoice Studio",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Invoice and 거래명세표 generator",
+    "operatingSystem": "Any modern browser",
+    "url": "https://himdler.github.io/apex-craft-lab/invoice-studio/",
+    "description": "A local-first invoice studio that runs entirely in the browser: real A4/Letter preview, four templates, five currencies, VAT or sales tax per line, logo and signature, a proper Korean 거래명세표 layout, and a clean PDF through the browser's print dialog. No account, no server, no upload.",
+    "featureList": [
+      "Four document templates including 국문 거래명세표",
+      "A4 and Letter paper with matching print preview",
+      "Five currencies and per-line VAT or sales tax",
+      "Logo, brand colour and a drawn signature",
+      "Saved clients, invoice history, JSON backup"
+    ],
+    "inLanguage": ["en", "ko"],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "One template, one client preset, three saved invoices."
+      },
+      {
+        "@type": "Offer",
+        "name": "Local Invoice Studio Pro (lifetime)",
+        "price": "19",
+        "priceCurrency": "USD",
+        "description": "One-time licence: four templates, unlimited clients, 500 invoices of history, no footer credit.",
+        "url": "https://buy.polar.sh/polar_cl_ERdccM3UbfVCnYl9xdTP1rMEtHXMA9WHctCVA2tZbMA"
+      }
+    ],
+    "publisher": {
+      "@type": "Organization",
+      "name": "Apex Craft Lab",
+      "url": "https://himdler.github.io/apex-craft-lab/"
+    },
+    "privacyPolicy": "https://himdler.github.io/apex-craft-lab/invoice-studio/privacy.html"
+  }
+</script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need an account to make an invoice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The app opens straight into the editor, with no sign-up and no email. Invoices are stored in your own browser, and you can export a JSON backup at any time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it support Korean 거래명세표?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. There is a Korean 거래명세표 layout with 공급가액, 부가세 and 합계 computed per line, and the whole interface switches between Korean and English."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is my data stored?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In your browser's local storage on your machine. There is no server to upload to. Clearing site data removes it, so keep a JSON backup if the invoices matter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the PDF watermarked?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Free prints carry a small footer credit. A one-time Pro licence ($19, not a subscription) removes it and unlocks four templates, unlimited clients and 500 invoices of history."
+        }
+      }
+    ]
+  }
+</script>
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b7bff'/%3E%3Cpath d='M20 44 32 20 44 44' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='39' r='3' fill='white'/%3E%3C/svg%3E">
