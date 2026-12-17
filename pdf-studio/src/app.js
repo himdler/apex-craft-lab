@@ -1359,6 +1359,10 @@
     buy.hidden = gate.isPro;
     buy.title = t('license.buyNote', { note: CFG.store.priceNote });
 
+    const bundle = byId('licenseBundle');
+    bundle.href = CFG.store.bundleUrl;
+    bundle.hidden = gate.isPro;
+
     const features = byId('licenseFeatures');
     const limits = gate.limits();
     features.innerHTML = '';

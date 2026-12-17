@@ -31,6 +31,7 @@
       productId: '1d63305d-e64d-4643-a517-ed9424f06b94',
       /** Polar checkout / product page. */
       buyUrl: 'https://buy.polar.sh/polar_cl_ERdccM3UbfVCnYl9xdTP1rMEtHXMA9WHctCVA2tZbMA',
+      bundleUrl: 'https://buy.polar.sh/polar_cl_oXoT94ElLeQ46XmAK5tQyXp85IID6W0ws1qi22RaNmC',
       priceLabel: '$19',
     }),
 

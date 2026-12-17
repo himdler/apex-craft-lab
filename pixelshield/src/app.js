@@ -57,7 +57,7 @@
       'app', 'panel', 'panelTitle', 'panelDesc', 'preview', 'overlay', 'canvasStack', 'dropZone',
       'dimsChip', 'metaChip', 'zoomValue', 'stageHint', 'stageKeys', 'toast', 'proBadge',
       'proTitle', 'proText', 'proUsp', 'licensePlan', 'licenseBadge', 'licenseMeta', 'licenseError',
-      'licenseKey', 'btnActivate', 'btnDeactivate', 'btnBuy', 'licenseStoreNote',
+      'licenseKey', 'btnActivate', 'btnDeactivate', 'btnBuy', 'licenseStoreNote', 'licenseBundle',
       'exifBadge', 'exifList', 'exifNote', 'verifyResult', 'markList', 'markCount', 'marksEmpty',
       'coverRatio', 'strength', 'strengthOut', 'strengthLabel', 'brushSize', 'brushOut',
       'brushRow', 'colorRow', 'solidColors', 'specGrid', 'specMeta', 'resolutionNote',
@@ -519,6 +519,8 @@
     }
     el.licenseStoreNote.hidden = Boolean(buy);
     el.licenseStoreNote.textContent = t('license.storeSoon');
+    el.licenseBundle.href = CONFIG.store.bundleUrl;
+    el.licenseBundle.hidden = Gate.isPro;
   }
 
   function renderAll() {

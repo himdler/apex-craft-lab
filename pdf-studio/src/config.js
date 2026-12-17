@@ -34,6 +34,7 @@
       polarOrganizationId: '08e6f011-71ee-4fd9-a5e5-ae447892a78a',
       productId: '25a6d63b-5cae-412a-84e3-dc0a1562aed2',
       buyUrl: 'https://buy.polar.sh/polar_cl_TSXczVnxNTC6fOlfLrcg0mXyix46k53kyeI4T4eprxC',
+      bundleUrl: 'https://buy.polar.sh/polar_cl_oXoT94ElLeQ46XmAK5tQyXp85IID6W0ws1qi22RaNmC',
       priceLabel: '$15',
       priceAmount: 15,
       priceNote: 'One-time payment · lifetime updates',

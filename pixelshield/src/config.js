@@ -34,7 +34,8 @@
       productId: '25526a38-81b5-4a68-9dc6-c2b5d2d4aaa7',
       /** Polar checkout link — one product, public. */
       buyUrl: 'https://buy.polar.sh/polar_cl_uatTWsOn4V9XmAOFJfbeR57jqKjlGbyDI206k2JFMKd',
-      priceLabel: '$19',
+      bundleUrl: 'https://buy.polar.sh/polar_cl_oXoT94ElLeQ46XmAK5tQyXp85IID6W0ws1qi22RaNmC',
+      priceLabel: '$15',
     }),
 
     license: Object.freeze({

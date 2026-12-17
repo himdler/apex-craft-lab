@@ -32,6 +32,12 @@ Change the file there first, then copy it here and push. A test in the studio
 keeps each policy in sync with the code it describes, so the studio copy is the
 one to edit.
 
+Prices shown on the landing page and inside each app come from that app's
+`src/config.js` (`store.priceLabel`). The All-Access Bundle ($39, all five
+tools, five licence keys) is a single Polar checkout; every page links to it and
+the link lives in one place, `store.bundleUrl` in each app's config plus the
+`index.html` banner.
+
 The pages are self-contained: no external stylesheet, font or script. The only
 images are the five WebP thumbnails in `assets/`, which the landing page shows
 next to each product (everything else draws its own pictures). `invoice-studio/`,

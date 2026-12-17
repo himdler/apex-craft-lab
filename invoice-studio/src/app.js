@@ -941,6 +941,10 @@
     } else {
       buy.hidden = true;
     }
+
+    const bundle = $('#licenseBundle');
+    bundle.href = CONFIG.store.bundleUrl;
+    bundle.hidden = gate.isPro;
     $('#licenseKey').value = '';
   }
 

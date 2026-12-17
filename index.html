@@ -12,9 +12,13 @@
   thumbnails. Prices here must match each product's src/config.js:
     store-xray  Free · Pro $29        (popup.js PRODUCT.buyUrl)
     invoice     $19 one-time          (invoice-studio/src/config.js)
-    pixelshield $19 one-time          (pixelshield/src/config.js)
+    pixelshield $15 one-time          (pixelshield/src/config.js)
     pdf-studio  Free · Pro $15        (pdf-studio/src/config.js)
     clipper     Free · Pro $19        (research-clipper/src/config.js)
+
+  And one bundle that sells all five together:
+    All-Access Bundle  $39 once       (Polar product c5acb8d3-fdc1-447f-a810-24f83e4dc1a1,
+                                       five licence keys; separately these five cost $97)
 -->
 <html lang="en">
   <head>
@@ -84,6 +88,17 @@
               "applicationCategory": "MultimediaApplication",
               "operatingSystem": "Any modern browser",
               "url": "https://apexcraftlab.com/pixelshield/"
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "39",
+            "priceCurrency": "USD",
+            "url": "https://buy.polar.sh/polar_cl_oXoT94ElLeQ46XmAK5tQyXp85IID6W0ws1qi22RaNmC",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Apex Craft Lab All-Access Bundle (5 Tools)",
+              "description": "All five Apex Craft Lab tools with Pro unlocked, one licence key each: Shopify Store X-ray, Local Invoice Studio, PixelShield Studio, Local PDF Studio and Research Clipper."
             }
           },
           {
@@ -228,6 +243,54 @@
         text-transform: uppercase;
         color: var(--text-3);
         font-weight: 600;
+      }
+      .bundle {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 24px;
+        margin-top: 16px;
+        padding: 20px 22px;
+        border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--border));
+        border-radius: var(--radius);
+        background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+      }
+      .bundle__text {
+        flex: 1 1 420px;
+        min-width: 0;
+      }
+      .bundle__text h3 {
+        margin: 0 0 6px;
+        font-size: 19px;
+        letter-spacing: -0.01em;
+      }
+      .bundle__text p {
+        margin: 0;
+        max-width: 560px;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: var(--text-2);
+      }
+      .bundle__text .bundle__ko {
+        margin-top: 6px;
+        font-size: 13px;
+        color: var(--text-3);
+      }
+      .bundle__cta {
+        flex: none;
+        padding: 11px 18px;
+        border: 1px solid var(--accent);
+        border-radius: 10px;
+        background: var(--accent);
+        color: var(--canvas);
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .bundle__cta:hover {
+        text-decoration: none;
+        filter: brightness(1.06);
       }
       .grid {
         display: grid;
@@ -417,6 +480,18 @@
 
       <h2>The tools</h2>
 
+      <section class="bundle" aria-labelledby="bundleTitle">
+        <div class="bundle__text">
+          <h3 id="bundleTitle">All-Access Bundle (All 5 Tools) — $39 once</h3>
+          <p>
+            Every tool below with Pro unlocked, five licence keys in one order. Bought one at a
+            time these five cost $97, so the bundle saves $58.
+          </p>
+          <p class="bundle__ko" lang="ko">5종 올인원 번들 — $39 일회성. 따로 사면 $97이라 $58 절약됩니다.</p>
+        </div>
+        <a class="bundle__cta" href="https://buy.polar.sh/polar_cl_oXoT94ElLeQ46XmAK5tQyXp85IID6W0ws1qi22RaNmC">Get all five — $39 →</a>
+      </section>
+
       <div class="grid">
         <section class="card">
           <a class="shot" href="store-xray/" aria-label="Shopify Store X-ray — details">
@@ -477,7 +552,7 @@
           <div class="body">
             <div class="card-head">
               <h3>PixelShield Studio</h3>
-              <span class="pill pill--price">$19 · one-time</span>
+              <span class="pill pill--price">$15 · one-time</span>
             </div>
             <p>
               Share the photo, not the information in it. Cover a face, a plate or an account number
