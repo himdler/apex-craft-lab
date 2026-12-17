@@ -27,8 +27,19 @@
      */
     store: Object.freeze({
       provider: 'polar',
+      /** Polar organization id (Settings → Organization). */
+      polarOrganizationId: '08e6f011-71ee-4fd9-a5e5-ae447892a78a',
       /** Polar product id for this tool (Settings → Products). */
       productId: '1d63305d-e64d-4643-a517-ed9424f06b94',
+      /**
+       * The license-key benefit that product sells. Every key in the store
+       * organisation validates against the same route, so the benefit id is
+       * what keeps a different product's key (or a cheaper one) from opening
+       * this app. The five-tool bundle issues this same benefit.
+       */
+      polarBenefitId: '4525580a-1a9b-4f07-bc17-1e20ca64ab8c',
+      /** Fallback when a store answer carries no benefit id: keys `INVPRO-…`. */
+      keyPrefix: 'INVPRO',
       /** Polar checkout / product page. */
       buyUrl: 'https://buy.polar.sh/polar_cl_ERdccM3UbfVCnYl9xdTP1rMEtHXMA9WHctCVA2tZbMA',
       bundleUrl: 'https://buy.polar.sh/polar_cl_oXoT94ElLeQ46XmAK5tQyXp85IID6W0ws1qi22RaNmC',

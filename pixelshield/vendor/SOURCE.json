@@ -4,7 +4,7 @@
   "files": {
     "license.js": {
       "source": "studio/core/license.js",
-      "source_sha256": "2f1bb13408e5ac0e0ffd78e129db7007d7cc60688c8df347157d11905487a9f3",
+      "source_sha256": "3a52f5ca8ac9f726dd13e235de14fb4f5b0171804908340ab533e28cf26f6057",
       "global": "StudioLicense",
       "exports": [
         "POLAR_CONFIG",
@@ -15,6 +15,7 @@
         "maskKey",
         "normalizeKey",
         "looksLikeKey",
+        "keyBelongsToProduct",
         "LicenseManager",
         "emptyState",
         "chromeStorageAdapter",

@@ -66,7 +66,16 @@
           },
           // Only override the core's store config when this build actually has
           // a product id; otherwise leave the core's own POLAR_CONFIG intact.
-          config.store.productId ? { polar: { productId: config.store.productId } } : null
+          config.store.productId
+            ? {
+                polar: {
+                  organizationId: config.store.polarOrganizationId,
+                  productId: config.store.productId,
+                  benefitIds: config.store.polarBenefitId ? [config.store.polarBenefitId] : [],
+                  keyPrefixes: config.store.keyPrefix ? [config.store.keyPrefix] : [],
+                },
+              }
+            : null
         ),
       });
       this.state = {
@@ -220,6 +229,7 @@
         'empty',
         'malformed',
         'not_found',
+        'wrong_product',
         'revoked',
         'disabled',
         'refunded',

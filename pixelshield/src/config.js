@@ -32,6 +32,15 @@
       polarOrganizationId: '08e6f011-71ee-4fd9-a5e5-ae447892a78a',
       /** Polar product id for this tool (Catalog → Products). */
       productId: '25526a38-81b5-4a68-9dc6-c2b5d2d4aaa7',
+      /**
+       * The license-key benefit this product sells. Every key in the store
+       * organisation validates against the same route, so the benefit id is
+       * what keeps another product's key from opening this app. The five-tool
+       * bundle issues this same benefit.
+       */
+      polarBenefitId: '3931035b-17c5-4b98-ac72-57d4e806b994',
+      /** Fallback when a store answer carries no benefit id: keys `PIXEL-…`. */
+      keyPrefix: 'PIXEL',
       /** Polar checkout link — one product, public. */
       buyUrl: 'https://buy.polar.sh/polar_cl_uatTWsOn4V9XmAOFJfbeR57jqKjlGbyDI206k2JFMKd',
       bundleUrl: 'https://buy.polar.sh/polar_cl_oXoT94ElLeQ46XmAK5tQyXp85IID6W0ws1qi22RaNmC',

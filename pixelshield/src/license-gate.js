@@ -60,7 +60,10 @@
           secretKey: this.config.license.secretKey,
           planName: this.config.license.planName,
           polar: {
+            organizationId: this.config.store.polarOrganizationId,
             productId: this.config.store.productId || Core.POLAR_CONFIG.productId,
+            benefitIds: this.config.store.polarBenefitId ? [this.config.store.polarBenefitId] : [],
+            keyPrefixes: this.config.store.keyPrefix ? [this.config.store.keyPrefix] : [],
           },
         },
       });

@@ -33,6 +33,15 @@
       provider: 'polar',
       polarOrganizationId: '08e6f011-71ee-4fd9-a5e5-ae447892a78a',
       productId: '25a6d63b-5cae-412a-84e3-dc0a1562aed2',
+      /**
+       * The license-key benefit this product sells. Every key in the store
+       * organisation validates against the same route, so the benefit id is
+       * what keeps another product's key from opening this app. The five-tool
+       * bundle issues this same benefit.
+       */
+      polarBenefitId: '2d6edc9a-2ee3-4d89-a24a-de29b3494a4b',
+      /** Fallback when a store answer carries no benefit id: keys `PDFPRO-…`. */
+      keyPrefix: 'PDFPRO',
       buyUrl: 'https://buy.polar.sh/polar_cl_TSXczVnxNTC6fOlfLrcg0mXyix46k53kyeI4T4eprxC',
       bundleUrl: 'https://buy.polar.sh/polar_cl_oXoT94ElLeQ46XmAK5tQyXp85IID6W0ws1qi22RaNmC',
       priceLabel: '$15',

@@ -65,6 +65,8 @@
           polar: {
             organizationId: this.config.store.polarOrganizationId,
             productId: this.config.store.productId || undefined,
+            benefitIds: this.config.store.polarBenefitId ? [this.config.store.polarBenefitId] : [],
+            keyPrefixes: this.config.store.keyPrefix ? [this.config.store.keyPrefix] : [],
           },
         },
       });
