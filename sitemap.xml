@@ -25,6 +25,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://apexcraftlab.com/pdf-studio/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://apexcraftlab.com/research-clipper/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -45,6 +51,12 @@
   <url>
     <loc>https://apexcraftlab.com/pixelshield/privacy.html</loc>
     <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://apexcraftlab.com/pdf-studio/privacy.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

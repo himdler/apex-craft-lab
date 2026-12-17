@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 — Local PDF Studio</title>
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="vendor/design-tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  body { margin: 0; overflow: auto; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; }
+  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+  .mark { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center;
+          background: linear-gradient(150deg, var(--accent), var(--viz-6)); color: var(--accent-contrast); }
+  .mark svg { width: 16px; height: 16px; }
+  h1 { font-size: 27px; letter-spacing: -0.02em; margin: 0 0 6px; }
+  h2 { font-size: 15px; letter-spacing: -0.01em; margin: 32px 0 10px; }
+  h3 { font-size: 13px; letter-spacing: 0.02em; margin: 20px 0 6px; color: var(--text-1); }
+  p, li { color: var(--text-2); font-size: 14px; line-height: 1.78; }
+  ul { padding-left: 18px; margin: 8px 0; }
+  .lede { font-size: 15px; color: var(--text-1); }
+  .meta { color: var(--text-3); font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px 18px; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border-subtle); color: var(--text-2); vertical-align: top; }
+  th { color: var(--text-3); font-weight: 600; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+  code { font-family: var(--font-mono); font-size: 0.92em; color: var(--text-1); }
+  a { color: var(--accent-text); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  hr { border: none; border-top: 1px solid var(--border-subtle); margin: 40px 0; }
+  .back { display: inline-flex; align-items: center; gap: 6px; margin-top: 36px; font-size: 13px; }
+</style>
+</head>
+<body class="studio-scope">
+<div class="wrap">
+  <div class="top">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h7.2L18 7.6v13.6a1.8 1.8 0 0 1-1.8 1.8H6a1.8 1.8 0 0 1-1.8-1.8V4.6A1.8 1.8 0 0 1 6 2.8z"/><path d="M13 2.8v5h5"/></svg>
+    </span>
+    <div>
+      <div style="font-weight:600">Local PDF Studio</div>
+      <div class="meta">Apex Craft Lab</div>
+    </div>
+  </div>
+
+  <h1>개인정보처리방침</h1>
+  <div class="meta">최종 수정 2026년 12월 17일 · Privacy Policy</div>
+
+  <p class="lede" style="margin-top:18px">
+    이 제품에는 <strong>서버가 없습니다.</strong> 계약서·신분증·재무자료 PDF는 사용자의 브라우저 탭 안에서만
+    열리고, 병합되고, 서명되고, 저장됩니다. Apex Craft Lab을 포함한 어떤 곳으로도 문서가 전송되지 않습니다.
+    업로드도, 계정도, 문서를 다루는 분석 도구도 없습니다.
+  </p>
+
+  <h2>1. 문서는 어디로 가나요</h2>
+  <p>어디로도 가지 않습니다. 파일은 <code>File API</code>로 읽어 브라우저 메모리에서만 처리되고, 탭을 닫으면
+     사라집니다. 이 앱은 PDF나 이미지를 <code>localStorage</code>·<code>IndexedDB</code>·쿠키 어디에도 저장하지
+     않습니다. 새로고침하면 작업 중이던 문서가 사라지는 것도 저장하지 않기 때문입니다.</p>
+
+  <h2>2. 기기에 남는 것</h2>
+  <p>문서가 아닌 설정만 남습니다. 모두 브라우저의 <code>localStorage</code>에 있고, 다른 사이트나 저희는 읽을 수
+     없습니다.</p>
+  <table>
+    <tr><th>항목</th><th>내용</th><th>지우는 방법</th></tr>
+    <tr><td>화면 설정</td><td>언어, 테마, 마지막 도구, 워터마크 문구·투명도·각도·색, 페이지 번호 서식, 이미지 페이지 크기</td><td>브라우저 데이터 삭제</td></tr>
+    <tr><td>라이선스 캐시</td><td>키의 마지막 4자리, 확인 시각, 서명된 판정</td><td>라이선스 창의 “이 기기에서 제거”</td></tr>
+  </table>
+
+  <h2>3. 전송되는 것</h2>
+  <p>로컬 처리 원칙: 문서, 페이지 내용, 파일 이름, 미리보기 이미지는 <strong>절대</strong> 전송되지 않습니다. 병합·분할·회전·
+     워터마크·서명·압축은 모두 이 탭의 JavaScript가 로컬에서 수행합니다.</p>
+  <p>예외는 라이선스 인증 하나입니다. Pro 키를 입력하고 “인증”을 눌렀을 때만, 키와 이 제품의 조직 식별자가
+     판매처인 Polar의 라이선스 API(<code>api.polar.sh</code>)로 전송됩니다. 이 요청에는 문서가 포함되지 않으며,
+     인증 결과는 이 기기에 서명된 형태로 저장되어 이후에는 인터넷 없이도 동작합니다.</p>
+  <p>이 페이지 자체는 쿠키를 쓰지 않는 방문자 카운터 <strong>GoatCounter</strong>
+     (<code>apexcraftlab.goatcounter.com</code>)를 불러옵니다. 카운터가 보는 것은 페이지 주소, 유입 경로, 대략적인
+     국가뿐이며, 사용자의 문서나 파일 이름은 보지 못합니다. 브라우저가 이 스크립트를 막거나 오프라인이면
+     집계만 되지 않고 앱 기능은 모두 그대로 동작합니다.</p>
+
+  <h2>4. 워터마크와 서명</h2>
+  <p>워터마크 문구와 페이지 번호는 입력한 그대로 PDF에 그려집니다. 한글·일본어·중국어는 PDF 표준 글꼴에 없어서
+     캔버스로 그린 이미지로 삽입되며, 이 이미지 역시 기기 안에서만 만들어집니다. 직접 그린 서명과 올린 도장
+     이미지는 메모리에만 있고, 저장하지 않는 한 탭을 닫으면 사라집니다.</p>
+
+  <h2>5. 저장한 파일</h2>
+  <p>“PDF 저장”은 브라우저의 다운로드를 사용합니다. 만들어진 PDF는 사용자의 컴퓨터에 저장되며 저희를 거치지
+     않습니다. 그 파일을 어디에 두고 누구에게 보낼지는 전적으로 사용자가 정합니다.</p>
+
+  <h2>6. 아동 및 제3자</h2>
+  <p>이 제품은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 별도로 수집하지 않습니다.
+     제3자에게 판매·제공하는 개인정보가 없습니다(수집 자체가 없습니다).</p>
+
+  <h2>7. 정부·수사기관의 요청</h2>
+  <p>저희가 보관하는 사용자 데이터가 없으므로 제공할 데이터도 없습니다. 판매 기록은 판매처(Polar)에 있으며,
+     그쪽의 개인정보처리방침을 따릅니다.</p>
+
+  <h2>8. 문의</h2>
+  <p>개인정보 관련 문의: <a href="mailto:support@apexcraftlab.com">support@apexcraftlab.com</a> ·
+     <a href="mailto:himdler@gmail.com">himdler@gmail.com</a> · Apex Craft Lab</p>
+  <p>이 방침이 바뀌면 이 페이지의 “최종 수정” 날짜와 함께 갱신됩니다.</p>
+
+  <hr>
+
+  <h1 style="font-size:23px">Privacy Policy</h1>
+  <div class="meta">Last updated 17 December 2026</div>
+
+  <p class="lede" style="margin-top:16px">
+    This product has <strong>no server</strong>. Contracts, IDs and finance PDFs are opened, merged, signed and
+    saved inside your own browser tab. Nothing is uploaded — not to us, not anywhere.
+  </p>
+
+  <h3>1. Your documents</h3>
+  <p>Files are read with the File API and processed in memory. They are never written to
+     <code>localStorage</code>, <code>IndexedDB</code> or cookies, and they disappear when the tab closes.
+     Reloading loses the document because nothing was saved.</p>
+
+  <h3>2. What stays on your device</h3>
+  <p>Preferences only: language, theme, last tool, watermark text, opacity, angle and colour, page-number
+     format, image page size, and the signed licence cache (last four characters of the key, check time,
+     verdict). The licence can be removed from the licence sheet at any time.</p>
+
+  <h3>3. What is transmitted</h3>
+  <p>No document, page content, file name or preview ever leaves the tab. There is no account and no document
+     upload endpoint. The single exception is licence activation: when you press “Activate”, the key and this
+     product's organisation id are sent to Polar's licence API (<code>api.polar.sh</code>) for validation. That
+     request contains no document data.</p>
+  <p>This page loads GoatCounter, a cookie-free visitor counter (<code>apexcraftlab.goatcounter.com</code>). It
+     sees the page URL, the referrer and a coarse country — never a document or a file name. If your browser
+     blocks it or you are offline, only the counting stops.</p>
+
+  <h3>4. Watermarks and signatures</h3>
+  <p>Watermark text and page numbers are drawn into the PDF exactly as typed. Korean, Japanese and Chinese text
+     cannot be carried by the PDF standard fonts, so it is rendered to an image in this tab and placed as a
+     picture. Drawn signatures and uploaded stamps live in memory only.</p>
+
+  <h3>5. Saved files</h3>
+  <p>“Save PDF” uses the browser's own download. The file is written to your computer and never passes through
+     us. Where it goes next is entirely your choice.</p>
+
+  <h3>6. Contact</h3>
+  <p><a href="mailto:support@apexcraftlab.com">support@apexcraftlab.com</a> ·
+     <a href="mailto:himdler@gmail.com">himdler@gmail.com</a> · Apex Craft Lab</p>
+
+  <a class="back" href="index.html">← Local PDF Studio</a>
+</div>
+</body>
+</html>

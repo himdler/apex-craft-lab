@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Local PDF Studio — merge, organize, sign and compress PDFs in your browser</title>
+<meta name="description" content="Merge, split, rotate, watermark, sign and compress PDFs without uploading them anywhere. No account, no subscription, $15 once — every page is processed inside this tab.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="canonical" href="https://apexcraftlab.com/pdf-studio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apex Craft Lab">
+<meta property="og:title" content="Local PDF Studio — private PDF toolkit">
+<meta property="og:description" content="Merge, organize, watermark, sign and compress PDFs in the browser. Files never leave your device. $15 once, no subscription.">
+<meta property="og:url" content="https://apexcraftlab.com/pdf-studio/">
+<meta property="og:image" content="https://apexcraftlab.com/pdf-studio/preview/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local PDF Studio — private PDF toolkit">
+<meta name="twitter:description" content="Contract, ID and finance PDFs stay on your device. Merge, split, sign, watermark and compress — $15 once.">
+<meta name="twitter:image" content="https://apexcraftlab.com/pdf-studio/preview/og-card.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b7bff'/%3E%3Cpath d='M20 14h16l10 10v26a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z' fill='none' stroke='white' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M36 14v10h10' fill='none' stroke='white' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M25 34h14M25 41h10' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/design-tokens.css">
+<link rel="stylesheet" href="app.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Local PDF Studio",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any modern web browser",
+  "url": "https://apexcraftlab.com/pdf-studio/",
+  "description": "A browser-only PDF studio: merge and reorder PDFs and images, organize, split and extract pages, add text watermarks and page numbers, sign and stamp, and flatten or compress — with no upload and no subscription.",
+  "offers": { "@type": "Offer", "price": "15", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+  "featureList": [
+    "Merge and reorder PDFs and images",
+    "Organize, rotate, delete, extract and split pages",
+    "Text watermark and page numbers",
+    "Draw or upload a signature and place it on the page",
+    "Flatten to images or compress with a size comparison"
+  ],
+  "publisher": { "@type": "Organization", "name": "Apex Craft Lab", "url": "https://apexcraftlab.com/" },
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my PDFs uploaded to a server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Files are read with the File API and processed with JavaScript in the tab you are looking at. There is no upload endpoint, no account and no queue — closing the tab removes the documents from memory." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work offline?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Once the page has loaded, every tool runs locally. You can also save the page and open it from disk; the only request left is the optional visit counter, which the browser simply skips when offline." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the $15 Pro licence unlock?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Unlimited files and pages, text watermarks, page numbers, drawn or uploaded signatures, several images merged into one PDF, and flattening or compression with a before/after size check. One payment, no subscription." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I still edit the text after saving?",
+      "acceptedAnswer": { "@type": "Answer", "text": "With the default export, yes — text stays selectable and searchable, and watermarks, page numbers and signatures are drawn on top. Flattening deliberately turns every page into an image so nothing can be selected or edited." }
+    }
+  ]
+}
+</script>
+<script data-goatcounter="https://apexcraftlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="studio-scope">
+
+<header class="appbar">
+  <div class="appbar__brand">
+    <span class="brandmark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2.8h7.2L18 7.6v13.6a1.8 1.8 0 0 1-1.8 1.8H6a1.8 1.8 0 0 1-1.8-1.8V4.6A1.8 1.8 0 0 1 6 2.8z"/>
+        <path d="M13 2.8v5h5"/><path d="M7.6 12.4h6.8M7.6 15.8h4.8"/>
+      </svg>
+    </span>
+    <div class="appbar__titles">
+      <span class="appbar__name" data-i18n="app.name">Local PDF Studio</span>
+      <span class="appbar__studio" data-i18n="app.tagline">Private PDF toolkit</span>
+    </div>
+  </div>
+
+  <nav class="modebar" role="tablist" aria-label="Tools" data-i18n-aria-label="mode.tabs">
+    <button class="modebar__tab" role="tab" data-mode="merge" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="11" height="14" rx="1.6"/><rect x="10" y="7" width="11" height="13" rx="1.6"/></svg>
+      <span data-i18n="mode.merge">Merge</span>
+    </button>
+    <button class="modebar__tab" role="tab" data-mode="organize" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="4.2" width="7" height="7" rx="1.2"/><rect x="13.8" y="4.2" width="7" height="7" rx="1.2"/><rect x="3.2" y="13.6" width="7" height="7" rx="1.2"/><rect x="13.8" y="13.6" width="7" height="7" rx="1.2" stroke-dasharray="2.4 2"/></svg>
+      <span data-i18n="mode.organize">Organize</span>
+    </button>
+    <button class="modebar__tab" role="tab" data-mode="mark" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2"/><path d="M7 16.4 11.7 8l4.6 8.4M8.6 13.8h6.2" stroke-width="1.5"/></svg>
+      <span data-i18n="mode.mark">Watermark</span>
+    </button>
+    <button class="modebar__tab" role="tab" data-mode="sign" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.4c3.2.4 4.6-1.9 4.6-4.6 0-1.9 1.4-7.4 7.4-8.3-.9 6-4.6 7.4-6.9 7.4"/><path d="M4 20.4h16"/></svg>
+      <span data-i18n="mode.sign">Sign</span>
+    </button>
+    <button class="modebar__tab" role="tab" data-mode="optimize" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5H4v5.6M14.5 20.5H20v-5.6"/><path d="m4 3.5 6.2 6.2M20 20.5l-6.2-6.2"/><rect x="9" y="9" width="6" height="6" rx="1.2"/></svg>
+      <span data-i18n="mode.optimize">Compress</span>
+    </button>
+  </nav>
+
+  <span class="appbar__spacer"></span>
+
+  <div class="appbar__actions">
+    <span class="pro-badge" id="proBadge" hidden data-i18n="pro.badge">PRO</span>
+    <button class="icon-btn" id="btnUndo" title="Undo" aria-label="Undo" data-i18n-title="action.undo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></svg>
+    </button>
+    <button class="icon-btn" id="btnRedo" title="Redo" aria-label="Redo" data-i18n-title="action.redo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9h-9a7 7 0 0 0 0 14h3"/></svg>
+    </button>
+    <span class="appbar__split" aria-hidden="true"></span>
+    <button class="btn btn--ghost btn--sm" id="btnLang">한국어</button>
+    <button class="icon-btn" id="btnTheme" title="Theme" aria-label="Theme" data-i18n-title="action.theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <button class="btn btn--ghost btn--sm" id="btnLicense">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ico-14"><circle cx="8" cy="12" r="4"/><path d="M12 12h9"/><path d="M18 12v3"/></svg>
+      <span data-i18n="action.license">License</span>
+    </button>
+    <button class="btn btn--primary btn--sm" id="btnExport">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="ico-14"><path d="M12 3v11"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>
+      <span data-i18n="action.export">Export</span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-switch" role="group">
+  <button type="button" id="btnMobileTools" aria-pressed="false" data-i18n="mobile.tools">Tools</button>
+  <button type="button" id="btnMobileDocument" aria-pressed="true" data-i18n="mobile.document">Document</button>
+</div>
+
+<main class="app" id="app" data-mode="merge" data-mobile="document">
+
+  <aside class="panel" id="panel" aria-label="Controls">
+    <div class="panel__head">
+      <div class="panel__title" id="panelTitle"></div>
+      <div class="panel__desc" id="panelDesc"></div>
+    </div>
+
+    <div class="panel__scroll" id="panelScroll">
+
+      <!-- ============================================================ -->
+      <!-- Merge                                                        -->
+      <!-- ============================================================ -->
+      <section class="pgroup" data-panel="merge">
+        <div class="pgroup__title pgroup__title--row">
+          <span data-i18n="merge.files">Files</span>
+          <span class="badge" id="fileCount">0</span>
+        </div>
+
+        <div class="addcard" id="mergeAddCard">
+          <div class="addcard__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4 15v4a1.6 1.6 0 0 0 1.6 1.6h12.8A1.6 1.6 0 0 0 20 19v-4"/></svg>
+          </div>
+          <div class="addcard__text">
+            <strong data-i18n="merge.add">Add PDFs or images</strong>
+            <span data-i18n="merge.dropHint">Drop files anywhere on the page to add them.</span>
+          </div>
+          <button class="btn btn--primary btn--sm" id="btnPickFiles" data-i18n="action.addFiles">Add files</button>
+        </div>
+
+        <ul class="files" id="fileList"></ul>
+        <div class="files__empty" id="filesEmpty" data-i18n="merge.empty"></div>
+
+        <div class="field">
+          <span class="field-label" data-i18n="merge.imagePages">Image pages</span>
+          <div class="seg seg--3" id="imageModeSeg" role="group">
+            <button type="button" data-imagemode="a4" aria-pressed="true" data-i18n="merge.imagePages.a4">A4</button>
+            <button type="button" data-imagemode="letter" aria-pressed="false" data-i18n="merge.imagePages.letter">Letter</button>
+            <button type="button" data-imagemode="match" aria-pressed="false" data-i18n="merge.imagePages.match">Match image</button>
+          </div>
+          <div class="field__hint" data-i18n="merge.imagePages.hint"></div>
+        </div>
+
+        <div class="summary-line" id="mergeSummary"></div>
+        <div class="field__hint" data-i18n="merge.reorder"></div>
+
+        <button class="btn btn--primary btn--block mt-4" id="btnSaveMerged" data-i18n="merge.save">Save merged PDF</button>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- Organize                                                     -->
+      <!-- ============================================================ -->
+      <section class="pgroup" data-panel="organize" hidden>
+        <div class="pgroup__title pgroup__title--row">
+          <span data-i18n="organize.selection">Selection</span>
+          <span class="badge" id="selCount">0</span>
+        </div>
+        <div class="seg seg--3" id="selSeg" role="group">
+          <button type="button" id="btnSelAll" data-i18n="action.selectAll">Select all</button>
+          <button type="button" id="btnSelNone" data-i18n="action.selectNone">Clear</button>
+          <button type="button" id="btnSelInvert" data-i18n="action.invert">Invert</button>
+        </div>
+        <div class="field">
+          <span class="field-label" data-i18n="organize.range">Page range</span>
+          <div class="inline">
+            <input class="input input--mono grow" id="rangeInput" data-i18n-placeholder="organize.rangePlaceholder" placeholder="e.g. 1-3, 5, 8-10" autocomplete="off" spellcheck="false">
+            <button class="btn btn--sm" id="btnRangeApply" data-i18n="organize.applyRange">Select</button>
+          </div>
+        </div>
+
+        <div class="pgroup__title" data-i18n="organize.rotate">Rotate</div>
+        <div class="seg seg--3" id="rotateSeg" role="group">
+          <button type="button" data-rotate="-90" title="Rotate left" data-i18n-title="action.rotateLeft">⟲ 90°</button>
+          <button type="button" data-rotate="90" title="Rotate right" data-i18n-title="action.rotateRight">⟳ 90°</button>
+          <button type="button" data-rotate="180" data-i18n="action.rotate180">180°</button>
+        </div>
+        <div class="field__hint" id="rotateScopeHint"></div>
+
+        <div class="row gap-4 mt-6">
+          <button class="btn btn--sm grow" id="btnDeletePages">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ico-14"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>
+            <span data-i18n="organize.deleteSelected">Delete selected</span>
+          </button>
+          <button class="btn btn--sm grow" id="btnExtractPages">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ico-14"><path d="M12 3v10"/><path d="m8 9 4 4 4-4"/><path d="M5 16v3.4h14V16"/></svg>
+            <span data-i18n="organize.extract">Extract to a new PDF</span>
+          </button>
+        </div>
+
+        <div class="pgroup__title mt-6" data-i18n="organize.split">Split</div>
+        <div class="field">
+          <div class="inline">
+            <input class="input input--mono grow" id="splitInput" data-i18n-placeholder="organize.splitPlaceholder" placeholder="1-3, 4-8" autocomplete="off" spellcheck="false">
+            <button class="btn btn--sm" id="btnSplit" data-i18n="organize.splitRun">Split &amp; save</button>
+          </div>
+          <div class="field__hint" data-i18n="organize.splitHint"></div>
+        </div>
+        <div class="field">
+          <span class="field-label" data-i18n="organize.splitEvery">Every N pages</span>
+          <div class="inline">
+            <input class="input input--mono grow" id="splitEvery" type="number" min="1" max="200" value="1" inputmode="numeric">
+            <button class="btn btn--sm" id="btnSplitEvery" data-i18n="organize.splitEveryRun">Split by size</button>
+          </div>
+          <div class="field__hint" data-i18n="organize.splitNote"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- Watermark and page numbers                                   -->
+      <!-- ============================================================ -->
+      <section class="pgroup" data-panel="mark" hidden>
+        <div class="row between switch-row">
+          <span class="field-label field-label--strong">
+            <span data-i18n="mark.watermark">Watermark</span>
+            <span class="pro-pill" data-pro-pill="watermark">PRO</span>
+          </span>
+          <button class="switch" id="wmSwitch" role="switch" aria-checked="false" aria-label="Watermark"></button>
+        </div>
+
+        <div id="wmBody">
+          <div class="field">
+            <input class="input" id="wmText" autocomplete="off" placeholder="CONFIDENTIAL" data-i18n-placeholder="mark.watermark.textPlaceholder">
+            <div class="chips mt-4" id="wmPresets"></div>
+          </div>
+
+          <div class="slider">
+            <div class="slider__head">
+              <span class="field-label" data-i18n="mark.watermark.opacity">Opacity</span>
+              <output class="slider__out num" id="wmOpacityOut">18%</output>
+            </div>
+            <input type="range" id="wmOpacity" min="4" max="60" step="2" value="18">
+          </div>
+          <div class="slider">
+            <div class="slider__head">
+              <span class="field-label" data-i18n="mark.watermark.rotate">Angle</span>
+              <output class="slider__out num" id="wmRotateOut">45°</output>
+            </div>
+            <input type="range" id="wmRotate" min="-90" max="90" step="5" value="45">
+          </div>
+          <div class="slider">
+            <div class="slider__head">
+              <span class="field-label" data-i18n="mark.watermark.size">Size</span>
+              <output class="slider__out num" id="wmSizeOut">8%</output>
+            </div>
+            <input type="range" id="wmSize" min="3" max="30" step="1" value="8">
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-i18n="mark.watermark.color">Colour</span>
+            <div class="swatches swatches--sm" id="wmColors"></div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-i18n="mark.watermark.position">Position</span>
+            <div class="seg seg--grid" id="wmPosSeg" role="group">
+              <button type="button" data-position="tl" aria-label="Top left"></button>
+              <button type="button" data-position="tc" aria-label="Top centre"></button>
+              <button type="button" data-position="tr" aria-label="Top right"></button>
+              <button type="button" data-position="ml" aria-label="Middle left"></button>
+              <button type="button" data-position="mc" aria-label="Centre"></button>
+              <button type="button" data-position="mr" aria-label="Middle right"></button>
+              <button type="button" data-position="bl" aria-label="Bottom left"></button>
+              <button type="button" data-position="bc" aria-label="Bottom centre"></button>
+              <button type="button" data-position="br" aria-label="Bottom right"></button>
+            </div>
+          </div>
+
+          <div class="row between switch-row">
+            <span class="field-label" data-i18n="mark.watermark.tile">Tile across the page</span>
+            <button class="switch" id="wmTile" role="switch" aria-checked="false" aria-label="Tile"></button>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-i18n="mark.watermark.pages">Pages</span>
+            <div class="seg" id="wmScopeSeg" role="group">
+              <button type="button" data-scope="all" aria-pressed="true" data-i18n="mark.pages.all">All pages</button>
+              <button type="button" data-scope="selected" aria-pressed="false" data-i18n="mark.pages.selected">Selected only</button>
+            </div>
+          </div>
+          <div class="field__hint" data-i18n="mark.watermark.hint"></div>
+        </div>
+
+        <div class="row between switch-row mt-6">
+          <span class="field-label field-label--strong">
+            <span data-i18n="mark.numbers">Page numbers</span>
+            <span class="pro-pill" data-pro-pill="numbers">PRO</span>
+          </span>
+          <button class="switch" id="numSwitch" role="switch" aria-checked="false" aria-label="Page numbers"></button>
+        </div>
+
+        <div id="numBody">
+          <div class="field">
+            <span class="field-label" data-i18n="mark.numbers.format">Format</span>
+            <div class="seg seg--4" id="numFormatSeg" role="group">
+              <button type="button" data-format="plain" aria-pressed="false">1</button>
+              <button type="button" data-format="slash" aria-pressed="true">1 / 8</button>
+              <button type="button" data-format="page" aria-pressed="false">Page 1</button>
+              <button type="button" data-format="dash" aria-pressed="false">- 1 -</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label" data-i18n="mark.numbers.position">Position</span>
+            <div class="seg seg--4" id="numPosSeg" role="group">
+              <button type="button" data-position="tl" aria-pressed="false">↖</button>
+              <button type="button" data-position="tc" aria-pressed="false">↑</button>
+              <button type="button" data-position="tr" aria-pressed="false">↗</button>
+              <button type="button" data-position="bc" aria-pressed="true">↓</button>
+              <button type="button" data-position="bl" aria-pressed="false">↙</button>
+              <button type="button" data-position="br" aria-pressed="false">↘</button>
+            </div>
+          </div>
+          <div class="grid-3">
+            <label class="field">
+              <span class="field-label" data-i18n="mark.numbers.start">Start at</span>
+              <input class="input input--mono" id="numStart" type="number" min="0" max="9999" value="1" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span class="field-label" data-i18n="mark.numbers.size">Size</span>
+              <input class="input input--mono" id="numSize" type="number" min="5" max="48" value="10" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span class="field-label" data-i18n="mark.numbers.margin">Margin</span>
+              <input class="input input--mono" id="numMargin" type="number" min="6" max="120" value="26" inputmode="numeric">
+            </label>
+          </div>
+          <div class="field">
+            <span class="field-label" data-i18n="mark.numbers.color">Colour</span>
+            <div class="swatches swatches--sm" id="numColors"></div>
+          </div>
+          <div class="field">
+            <span class="field-label" data-i18n="mark.watermark.pages">Pages</span>
+            <div class="seg" id="numScopeSeg" role="group">
+              <button type="button" data-scope="all" aria-pressed="true" data-i18n="mark.pages.all">All pages</button>
+              <button type="button" data-scope="selected" aria-pressed="false" data-i18n="mark.pages.selected">Selected only</button>
+            </div>
+          </div>
+          <div class="field__hint" data-i18n="mark.numbers.hint"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- Sign                                                         -->
+      <!-- ============================================================ -->
+      <section class="pgroup" data-panel="sign" hidden>
+        <div class="pgroup__title pgroup__title--row">
+          <span data-i18n="sign.draw">Draw a signature</span>
+          <span class="pro-pill" data-pro-pill="sign">PRO</span>
+        </div>
+        <div class="pad-wrap">
+          <canvas id="signPad" aria-label="Signature pad"></canvas>
+          <span class="pad-wrap__hint" data-i18n="sign.padHint">Draw with a finger, a pen or the mouse.</span>
+        </div>
+        <div class="slider">
+          <div class="slider__head">
+            <span class="field-label" data-i18n="sign.penWidth">Pen width</span>
+            <output class="slider__out num" id="penWidthOut">3.4</output>
+          </div>
+          <input type="range" id="penWidth" min="1.4" max="9" step="0.2" value="3.4">
+        </div>
+        <div class="field">
+          <span class="field-label" data-i18n="sign.penColor">Ink</span>
+          <div class="swatches swatches--sm" id="penColors"></div>
+        </div>
+        <div class="row gap-4">
+          <button class="btn btn--sm grow" id="btnPadUndo" data-i18n="action.undoStroke">Undo stroke</button>
+          <button class="btn btn--sm grow" id="btnPadClear" data-i18n="action.clear">Clear</button>
+        </div>
+        <button class="btn btn--primary btn--block mt-4" id="btnUseSignature" data-i18n="action.use">Use signature</button>
+
+        <div class="pgroup__title mt-6" data-i18n="sign.upload">Upload a signature or stamp</div>
+        <div class="row gap-4">
+          <button class="btn btn--sm grow" id="btnUploadStamp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ico-14"><path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4 15v4h16v-4"/></svg>
+            <span data-i18n="sign.upload">Upload</span>
+          </button>
+        </div>
+        <div class="row between switch-row">
+          <span class="field-label" data-i18n="sign.white">Remove white background</span>
+          <button class="switch" id="whiteSwitch" role="switch" aria-checked="true" aria-label="Remove white background"></button>
+        </div>
+        <div class="field__hint" data-i18n="sign.uploadHint"></div>
+
+        <div class="pgroup__title pgroup__title--row mt-6">
+          <span data-i18n="sign.stamps">Stamps</span>
+          <span class="badge" id="stampCount">0</span>
+        </div>
+        <div class="stamps" id="stampTray"></div>
+        <div class="files__empty" id="stampEmpty" data-i18n="sign.stampsEmpty"></div>
+
+        <div class="field__hint" data-i18n="sign.placeHint"></div>
+        <div class="row gap-4 mt-4">
+          <button class="btn btn--sm grow" id="btnApplyAllStamps" data-i18n="action.applyToAll">Apply to all pages</button>
+          <button class="btn btn--sm btn--ghost" id="btnDeletePlacement" title="Delete stamp" data-i18n-title="sign.deleteStamp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ico-14"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>
+          </button>
+        </div>
+        <div class="field__hint" id="placementInfo"></div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- Compress                                                     -->
+      <!-- ============================================================ -->
+      <section class="pgroup" data-panel="optimize" hidden>
+        <div class="pgroup__title pgroup__title--row">
+          <span data-i18n="optimize.quality">Image quality</span>
+          <span class="pro-pill" data-pro-pill="raster">PRO</span>
+        </div>
+        <div class="quality-list" id="qualityList" role="group"></div>
+        <div class="field__hint" id="qualityNote"></div>
+
+        <div class="row between switch-row mt-4">
+          <span class="field-label" data-i18n="optimize.grayscale">Grayscale</span>
+          <button class="switch" id="graySwitch" role="switch" aria-checked="false" aria-label="Grayscale"></button>
+        </div>
+
+        <div class="note-box" data-i18n="optimize.note"></div>
+
+        <button class="btn btn--block mt-4" id="btnAnalyze" data-i18n="optimize.analyze">Measure the result</button>
+
+        <div class="outer-facts" id="optFacts" hidden>
+          <div class="outer-fact">
+            <span class="field-label" data-i18n="optimize.before">Before</span>
+            <span class="num" id="optBefore">—</span>
+          </div>
+          <div class="outer-fact">
+            <span class="field-label" data-i18n="optimize.after">After</span>
+            <span class="num" id="optAfter">—</span>
+          </div>
+          <div class="outer-fact">
+            <span class="field-label" data-i18n="optimize.saving">Saved</span>
+            <span class="num" id="optSaving">—</span>
+          </div>
+          <div class="sizebar" id="optBar"><span></span></div>
+          <div class="field__hint" id="optNote"></div>
+        </div>
+
+        <button class="btn btn--primary btn--block mt-4" id="btnSaveCompressed" data-i18n="optimize.save">Save compressed PDF</button>
+      </section>
+
+    </div>
+
+    <div class="panel__foot">
+      <div class="prostrip">
+        <div class="grow">
+          <strong id="proTitle" data-i18n="pro.title">Free plan</strong>
+          <div class="field__hint" id="proText"></div>
+        </div>
+        <button class="btn btn--sm" id="btnUpgrade" data-i18n="pro.cta">License</button>
+      </div>
+    </div>
+  </aside>
+
+  <section class="stage" id="stage" aria-label="Document">
+    <div class="stage__bar">
+      <span class="chip chip--static" id="docChip">—</span>
+      <span class="chip chip--static" id="sizeChip" hidden>—</span>
+      <span class="chip chip--static chip--accent" id="selChip" hidden>—</span>
+      <span class="stage__bar-spacer"></span>
+      <div class="stage__zoom">
+        <button class="icon-btn" id="btnZoomOut" title="Zoom out" aria-label="Zoom out" data-i18n-title="action.zoomOut">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+        </button>
+        <span class="stage__zoom-value num" id="zoomValue">100%</span>
+        <button class="icon-btn" id="btnZoomIn" title="Zoom in" aria-label="Zoom in" data-i18n-title="action.zoomIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        </button>
+        <button class="btn btn--ghost btn--sm" id="btnFit" data-i18n="action.fit">Fit</button>
+      </div>
+      <button class="btn btn--ghost btn--sm" id="btnAddFiles">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="ico-14"><path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4 15v4h16v-4"/></svg>
+        <span data-i18n="action.addFiles">Add files</span>
+      </button>
+    </div>
+
+    <div class="stage__canvas" id="stageCanvas">
+      <div class="page-scroll" id="pageScroll">
+        <div class="page-wrap" id="pageWrap" hidden>
+          <div class="page-sheet" id="pageSheet">
+            <canvas id="pageCanvas"></canvas>
+            <div class="stamp-layer" id="stampLayer"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropZone">
+        <div class="dropzone__card">
+          <div class="dropzone__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h7.2L18 7.6v13.6a1.8 1.8 0 0 1-1.8 1.8H6a1.8 1.8 0 0 1-1.8-1.8V4.6A1.8 1.8 0 0 1 6 2.8z"/><path d="M13 2.8v5h5"/></svg>
+          </div>
+          <div class="dropzone__title" data-i18n="empty.title">Drop PDFs or images here</div>
+          <div class="dropzone__hint" data-i18n="empty.hint"></div>
+          <div class="dropzone__actions">
+            <button class="btn btn--primary btn--sm" id="btnDropPick" data-i18n="empty.pick">Choose files</button>
+            <button class="btn btn--sm btn--ghost" id="btnSample" data-i18n="empty.sample">Try it with the sample documents</button>
+          </div>
+          <div class="dropzone__formats" id="dropFormats"></div>
+        </div>
+      </div>
+
+      <div class="stage-progress" id="stageProgress" hidden>
+        <div class="stage-progress__card">
+          <div class="stage-progress__text" id="progressText"></div>
+          <div class="stage-progress__bar"><span id="progressBar"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail" id="rail">
+      <div class="rail__bar">
+        <span class="rail__count" id="railCount"></span>
+        <span class="rail__spacer"></span>
+        <button class="btn btn--sm btn--ghost" id="btnRailAll" data-i18n="action.selectAll">Select all</button>
+        <button class="btn btn--sm btn--ghost" id="btnRailNone" data-i18n="action.selectNone">Clear</button>
+        <span class="rail__divider" aria-hidden="true"></span>
+        <button class="icon-btn icon-btn--sm" id="btnRailRotateLeft" title="Rotate left" aria-label="Rotate left" data-i18n-title="action.rotateLeft">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4.5M4 9h4.5"/><path d="M4.6 9.4A8 8 0 1 1 4 14"/></svg>
+        </button>
+        <button class="icon-btn icon-btn--sm" id="btnRailRotateRight" title="Rotate right" aria-label="Rotate right" data-i18n-title="action.rotateRight">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V4.5M20 9h-4.5"/><path d="M19.4 9.4A8 8 0 1 0 20 14"/></svg>
+        </button>
+        <button class="icon-btn icon-btn--sm" id="btnRailDelete" title="Delete" aria-label="Delete" data-i18n-title="action.delete">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>
+        </button>
+      </div>
+      <div class="rail__strip" id="railStrip"></div>
+    </div>
+
+    <div class="stage__foot">
+      <span id="stageHint"></span>
+      <span class="stage__keys" id="stageKeys" data-i18n="keys.stage"></span>
+    </div>
+  </section>
+
+</main>
+
+<!-- ====================================================================== -->
+<!-- License                                                                -->
+<!-- ====================================================================== -->
+<div class="scrim" id="licenseScrim" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="licenseTitle">
+    <div class="modal__head">
+      <div class="grow">
+        <div class="modal__title" id="licenseTitle" data-i18n="license.title">License</div>
+        <div class="modal__sub" data-i18n="license.subtitle"></div>
+      </div>
+      <button class="icon-btn" data-close="licenseScrim" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="license-state">
+        <div class="grow">
+          <div class="license-state__label" data-i18n="license.plan">Plan</div>
+          <div class="license-state__value" id="licensePlan">Free</div>
+          <div class="license-state__meta" id="licenseMeta"></div>
+        </div>
+        <span class="badge badge--lg" id="licenseBadge">FREE</span>
+      </div>
+
+      <div>
+        <div class="pgroup__title" data-i18n="license.features">What Pro adds</div>
+        <ul class="feature-list" id="licenseFeatures"></ul>
+      </div>
+
+      <div class="field">
+        <span class="field-label" data-i18n="license.keyLabel">License key</span>
+        <div class="inline">
+          <input class="input input--mono grow" id="licenseKey" placeholder="XXXX-XXXX-XXXX-XXXX" data-i18n-placeholder="license.keyPlaceholder" autocomplete="off" spellcheck="false">
+          <button class="btn btn--primary" id="btnActivate" data-i18n="license.activate">Activate</button>
+        </div>
+        <div class="field__hint field__hint--error" id="licenseError"></div>
+      </div>
+
+      <div class="note-box" id="licenseLocalNote" data-i18n="license.localNote"></div>
+    </div>
+    <div class="modal__foot">
+      <a class="btn btn--ghost btn--sm" href="privacy.html" target="_blank" rel="noopener" data-i18n="app.privacy">Privacy</a>
+      <button class="btn btn--ghost btn--sm" id="btnDeactivate" hidden data-i18n="license.deactivate">Remove from this device</button>
+      <span class="grow"></span>
+      <a class="btn btn--primary" id="btnBuy" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- Export                                                                 -->
+<!-- ====================================================================== -->
+<div class="scrim" id="exportScrim" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="modal__head">
+      <div class="grow">
+        <div class="modal__title" id="exportTitle" data-i18n="export.title">Export PDF</div>
+        <div class="modal__sub" data-i18n="export.subtitle"></div>
+      </div>
+      <button class="icon-btn" data-close="exportScrim" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="field">
+        <span class="field-label" data-i18n="export.name">File name</span>
+        <div class="inline">
+          <input class="input input--mono grow" id="exportName" autocomplete="off" spellcheck="false">
+          <span class="input-suffix">.pdf</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label" data-i18n="export.pages">Pages</span>
+        <div class="seg" id="exportScopeSeg" role="group">
+          <button type="button" data-scope="all" aria-pressed="true" id="exportScopeAll">—</button>
+          <button type="button" data-scope="selected" aria-pressed="false" id="exportScopeSelected">—</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label" data-i18n="export.mode">Output</span>
+        <div class="seg" id="exportModeSeg" role="group">
+          <button type="button" data-mode="text" aria-pressed="true" data-i18n="export.mode.text">Keep text</button>
+          <button type="button" data-mode="flatten" aria-pressed="false">
+            <span data-i18n="export.mode.flatten">Flatten to images</span>
+            <span class="pro-pill pro-pill--inline" data-pro-pill="raster">PRO</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="exportQualityRow" hidden>
+        <div class="quality-list quality-list--compact" id="exportQualityList" role="group"></div>
+        <div class="row between switch-row">
+          <span class="field-label" data-i18n="optimize.grayscale">Grayscale</span>
+          <button class="switch" id="exportGray" role="switch" aria-checked="false" aria-label="Grayscale"></button>
+        </div>
+      </div>
+
+      <div class="export-facts">
+        <div class="export-fact">
+          <span class="field-label" data-i18n="export.input">Input</span>
+          <span class="num" id="exportInSize">—</span>
+        </div>
+        <div class="export-fact">
+          <span class="field-label" data-i18n="export.output">Output</span>
+          <span class="num" id="exportOutSize">—</span>
+        </div>
+      </div>
+
+      <div class="note-box" id="exportNote"></div>
+      <div class="note-box note-box--success" id="exportResult" hidden></div>
+    </div>
+    <div class="modal__foot">
+      <span class="grow"></span>
+      <button class="btn btn--primary" id="btnExportRun" data-i18n="export.download">Save PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<input type="file" id="filePicker" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp" multiple hidden>
+<input type="file" id="stampPicker" accept="image/png,image/jpeg,image/webp" hidden>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/worker-source.js"></script>
+<script src="vendor/license.js"></script>
+<script src="vendor/i18n.js"></script>
+<script src="src/config.js"></script>
+<script src="src/strings.js"></script>
+<script src="src/pages.js"></script>
+<script src="src/store.js"></script>
+<script src="src/license-gate.js"></script>
+<script src="src/pdfdoc.js"></script>
+<script src="src/stamp.js"></script>
+<script src="src/sign.js"></script>
+<script src="src/render.js"></script>
+<script src="src/zip.js"></script>
+<script src="src/export.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
