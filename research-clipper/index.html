@@ -107,6 +107,29 @@
         font-size: 14px; color: var(--text-2);
       }
       .fineprint { color: var(--text-3); font-size: 13px; margin: 10px 0 0; }
+      .buy-note {
+        margin: 2px 0 0; padding: 10px 14px;
+        border: 1px solid var(--border); border-radius: 10px;
+        background: var(--surface); font-size: 13.5px; color: var(--text-2);
+      }
+      .buy-note strong { color: var(--text); font-weight: 600; }
+      pre.output {
+        margin: 14px 0 6px; padding: 14px 16px; overflow-x: auto;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+        font: 12.5px/1.62 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        color: var(--text-2);
+      }
+      pre.output i { color: var(--text-3); font-style: normal; }
+      table.compare th, table.compare td { padding: 10px 10px 10px 0; }
+      table.compare td:first-child { color: var(--text); width: 52%; }
+      table.compare th:not(:first-child), table.compare td:not(:first-child) {
+        text-align: center; width: 24%; white-space: nowrap;
+      }
+      table.compare thead th { color: var(--text-3); }
+      table.compare thead th:nth-child(3) { color: var(--accent); }
+      .yes { color: var(--text); }
+      .no { color: var(--text-3); opacity: 0.7; }
+      .partial { color: var(--text-2); font-size: 14px; }
       figure { margin: 30px 0; }
       figure img {
         width: 100%; height: auto; display: block;
@@ -159,9 +182,9 @@
         "description": "Chrome extension that turns an article or an AI conversation into clean Markdown (headings, tables, code, quotes, speaker roles), keeps every clip, highlight and note in a library inside the browser, and exports to Obsidian or Notion with front matter.",
         "featureList": [
           "Article and selection clipping to Markdown",
-          "ChatGPT, Claude, Gemini and Perplexity conversations with speaker roles kept",
+          "ChatGPT, Claude, Gemini and Perplexity conversations captured",
           "In-browser library with search, tags, highlights and notes",
-          "Obsidian and Notion front matter, batch Markdown / ZIP / JSON export (Pro)"
+          "Obsidian and Notion front matter, role-structured chat export, batch Markdown / ZIP / JSON export (Pro)"
         ],
         "offers": [
           {
@@ -169,7 +192,7 @@
             "name": "Free",
             "price": "0",
             "priceCurrency": "USD",
-            "description": "Capture, library, search and single-item export."
+            "description": "Capture, library, search and single-item Markdown export; keeps the 25 most recent clips."
           },
           {
             "@type": "Offer",
@@ -252,6 +275,10 @@
         <a class="btn btn--primary" href="https://chromewebstore.google.com/detail/cgpphhpfgoocjedhjloengplpfiehoee">Add to Chrome — free</a>
         <a class="btn" href="https://buy.polar.sh/polar_cl_AXK0HI0nvOVlVoWQGr9L7VgejAgHJ2XwwriaI0r7Gq9">Get Pro — $19 once</a>
       </div>
+      <p class="buy-note">
+        <strong>Pro is $19 paid once</strong> — no account, no subscription, and the key keeps
+        working offline. Questions or a refund: <a href="mailto:himdler@gmail.com">himdler@gmail.com</a>.
+      </p>
       <p class="fineprint">
         Live on the Chrome Web Store. Free tier includes article &amp; AI chat clipping, highlights, and a 25-item local library. Pro unlocks batch ZIP/JSON export, Obsidian/Notion templates, and unlimited retention.
       </p>
@@ -260,6 +287,49 @@
         <img src="01-capture-article.png" width="1280" height="800" alt="Clipping an article: the popup shows the page title, word count and a Markdown preview with headings and code kept." />
         <figcaption>Clip a page — headings, tables, code and quotes survive; navigation and ads do not.</figcaption>
       </figure>
+
+      <h2>What a clip looks like</h2>
+      <p>
+        This is the exporter's real output — an article clipped with the Obsidian preset, copied
+        straight out of the app. Front matter first, then the document with its table and quote
+        intact:
+      </p>
+      <pre class="output">---
+title: RAG vs fine-tuning for a small support team
+tags:
+  - rag
+  - support
+created: 2026-12-17T18:41
+published: 2026-11-28
+source: https://example.dev/notes/rag-vs-fine-tuning
+site: example.dev
+author: Mina Park
+reading_time: 6
+---
+
+## When a support team should fine-tune
+
+Our support team answers 300 tickets a week from a help centre of 1,800 articles. The
+question was never "which model" — it was "how do we keep the answers current".
+
+| Approach | Cost to keep fresh | Answers product-specific questions |
+| --- | --- | --- |
+| Prompt with 8 retrieved articles | low | yes |
+| Fine-tuned model | high — retrain on every policy change | sometimes |
+| Keyword FAQ bot | low | no |
+
+&gt; Fine-tuning teaches a model a voice. Retrieval teaches it facts. Most support teams
+&gt; need the second one first.
+
+- 90 articles answered 80% of questions; the rest were one-off
+- Re-indexing nightly was enough; no retraining
+- Escalation dropped once the bot cited its source
+
+<i>*Clipped with Research Clipper · Apex Craft Lab*</i></pre>
+      <p class="fineprint">
+        The credit line is the default; Pro can switch it off. A chat clip uses the same shape, with
+        each speaker written as a heading you can restyle.
+      </p>
 
       <h2>What it does</h2>
       <table>
@@ -289,25 +359,31 @@
       </ol>
 
       <h2>Free and Pro</h2>
-      <div class="cols">
-        <div class="panel">
-          <h3>Free</h3>
-          <ul>
-            <li>Capture pages, selections and chats</li>
-            <li>Library with search and tags</li>
-            <li>Single-item Markdown export</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Pro — $19 once</h3>
-          <ul>
-            <li>Batch export: Markdown, ZIP, JSON</li>
-            <li>Custom Obsidian / Notion front matter</li>
-            <li>Unlimited retention</li>
-            <li>Lifetime licence, no subscription</li>
-          </ul>
-        </div>
-      </div>
+      <p>
+        Free is the whole clipper: capture, preview, library, search, single-file Markdown export.
+        Pro removes the caps — how much the library keeps and how many things you can do at once.
+      </p>
+      <table class="compare">
+        <thead>
+          <tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Pro · $19 once</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Clip a page, a selection or an AI chat</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Markdown with tables, code, quotes and metadata</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Library with search across every clip</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>How much the library keeps</td><td class="partial">25 latest clips</td><td class="yes">everything</td></tr>
+          <tr><td>Tag filtering</td><td class="partial">one tag</td><td class="yes">combine any tags</td></tr>
+          <tr><td>Single-item Markdown export or copy</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Obsidian / Notion / your own front matter</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Role-structured AI-chat export</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Batch export (ZIP, JSON, Markdown)</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Remove the “clipped with” credit line</td><td class="no">—</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+      <p class="fineprint">
+        One licence of $19, paid once. Nothing to sign up for, and the key keeps working offline for
+        14 days between checks.
+      </p>
 
       <h2>Limits we would rather say out loud</h2>
       <ul>

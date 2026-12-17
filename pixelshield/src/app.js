@@ -56,7 +56,7 @@
     const ids = [
       'app', 'panel', 'panelTitle', 'panelDesc', 'preview', 'overlay', 'canvasStack', 'dropZone',
       'dimsChip', 'metaChip', 'zoomValue', 'stageHint', 'stageKeys', 'toast', 'proBadge',
-      'proTitle', 'proText', 'licensePlan', 'licenseBadge', 'licenseMeta', 'licenseError',
+      'proTitle', 'proText', 'proUsp', 'licensePlan', 'licenseBadge', 'licenseMeta', 'licenseError',
       'licenseKey', 'btnActivate', 'btnDeactivate', 'btnBuy', 'licenseStoreNote',
       'exifBadge', 'exifList', 'exifNote', 'verifyResult', 'markList', 'markCount', 'marksEmpty',
       'coverRatio', 'strength', 'strengthOut', 'strengthLabel', 'brushSize', 'brushOut',
@@ -482,6 +482,7 @@
       ? t('export.proNote')
       : t('pro.text', { px: CONFIG.limits.freeExportLongSide });
     el.creditNote.hidden = Gate.isPro;
+    el.proUsp.hidden = Gate.isPro;
     const compareChip = document.getElementById('compareChip');
     if (compareChip) compareChip.hidden = !state.compare;
     const hasSource = Boolean(state.source);

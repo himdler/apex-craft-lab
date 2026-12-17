@@ -91,6 +91,29 @@
       .btn--primary { background: var(--accent); border-color: var(--accent); color: #0b0d12; }
       .btn--primary:hover { text-decoration: none; filter: brightness(1.06); }
       .fineprint { color: var(--text-3); font-size: 13px; margin: 0; }
+      .buy-note {
+        margin: 2px 0 0; padding: 10px 14px;
+        border: 1px solid var(--border); border-radius: 10px;
+        background: var(--surface); font-size: 13.5px; color: var(--text-2);
+      }
+      .buy-note strong { color: var(--text); font-weight: 600; }
+      pre.output {
+        margin: 14px 0 6px; padding: 14px 16px; overflow-x: auto;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+        font: 12.5px/1.62 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        color: var(--text-2);
+      }
+      pre.output b { color: var(--text); font-weight: 600; }
+      table.compare th, table.compare td { padding: 10px 10px 10px 0; }
+      table.compare td:first-child { color: var(--text); width: 56%; }
+      table.compare th:not(:first-child), table.compare td:not(:first-child) {
+        text-align: center; width: 22%; white-space: nowrap;
+      }
+      table.compare thead th { color: var(--text-3); }
+      table.compare thead th:nth-child(3) { color: var(--accent); }
+      .yes { color: var(--text); }
+      .no { color: var(--text-3); opacity: 0.7; }
+      .partial { color: var(--text-2); font-size: 14px; }
       figure { margin: 30px 0; }
       figure img {
         width: 100%; height: auto; display: block;
@@ -149,14 +172,14 @@
             "name": "Free",
             "price": "0",
             "priceCurrency": "USD",
-            "description": "Full scan: health score, app detection with evidence, product table."
+            "description": "Full scan: health score, the top findings, app detection with evidence for the first apps in each stack, and a sortable product table."
           },
           {
             "@type": "Offer",
             "name": "Store X-ray Pro (lifetime)",
             "price": "29",
             "priceCurrency": "USD",
-            "description": "One-time licence: CSV export of the catalog and saved scan history.",
+            "description": "One-time licence: every app and pixel with its evidence, every finding and fix, and CSV export of the catalogue.",
             "url": "https://buy.polar.sh/polar_cl_3rn5ZWMduY3pJdHpbGXoTjBPC9weImJnscz400rCSkr"
           }
         ],
@@ -233,6 +256,10 @@
         <a class="btn btn--primary" href="https://chromewebstore.google.com/detail/ebniomeenkkocnmmfkbglckcednbecgm">Add to Chrome — free</a>
         <a class="btn" href="https://buy.polar.sh/polar_cl_3rn5ZWMduY3pJdHpbGXoTjBPC9weImJnscz400rCSkr">Pro licence · $29 once</a>
       </div>
+      <p class="buy-note">
+        <strong>Pro is $29 paid once</strong> — no account, no subscription, and the licence keeps
+        working offline. Questions or a refund: <a href="mailto:himdler@gmail.com">himdler@gmail.com</a>.
+      </p>
       <p class="fineprint">No account. No server. Nothing sent anywhere. Works on any public storefront.</p>
 
       <figure>
@@ -281,27 +308,43 @@
         <figcaption>Products — sorted, filtered, exported. This is the part agencies pay for.</figcaption>
       </figure>
 
+      <h2>What you actually get out</h2>
+      <p>
+        The Pro export is a plain CSV of the store's public catalogue — the same file the app writes
+        from the Products tab, UTF-8 with a BOM so Excel opens Korean product names correctly:
+      </p>
+      <pre class="output"><b>Title,Handle,Type,Vendor,Price,Compare at,Discount %,Variants,In stock,Sold out,Images,Tags,Created,URL</b>
+Alpine Wool Crew — Charcoal,alpine-wool-crew-charcoal,Sweaters,Northfold,128.00,,0,5,true,no,4,wool | new,2026-09-14,https://northfold.co/products/alpine-wool-crew-charcoal
+Basecamp 30L Pack,basecamp-30l-pack,Bags,Northfold,189.00,229.00,17.5,3,true,no,6,packs,2026-08-02,https://northfold.co/products/basecamp-30l-pack
+Summit Shell Jacket,summit-shell-jacket,Outerwear,Northfold,340.00,,0,8,false,yes,5,gore-tex,2025-11-20,https://northfold.co/products/summit-shell-jacket
+Trail Sock 3-pack,trail-sock-3-pack,Accessories,Northfold,32.00,40.00,20,4,true,no,2,,2026-03-08,https://northfold.co/products/trail-sock-3-pack
+Ridgeline Beanie,ridgeline-beanie,Accessories,Northfold,45.00,,0,6,true,no,3,merino,2026-10-01,https://northfold.co/products/ridgeline-beanie</pre>
+      <p class="fineprint">Five of the store's rows, shown as the file writes them. Every row also carries the product URL, so the file opens straight into a sheet or an ad-audit doc.</p>
+
       <h2>Free and Pro</h2>
-      <div class="cols">
-        <div class="panel">
-          <h3>Free</h3>
-          <ul>
-            <li>Full scan of any storefront</li>
-            <li>Health score and findings</li>
-            <li>App detection with evidence</li>
-            <li>Product table, sortable</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Pro — $29 once</h3>
-          <ul>
-            <li>CSV export of the catalog</li>
-            <li>Saved scan history</li>
-            <li>Lifetime licence, no subscription</li>
-            <li>Activates on up to 5 machines</li>
-          </ul>
-        </div>
-      </div>
+      <p>
+        Free is a real scan, not a teaser: the health score, the top findings and a sortable
+        product table. Pro removes the two limits — it shows <em>every</em> app and finding, and it
+        lets you take the catalogue out as CSV.
+      </p>
+      <table class="compare">
+        <thead>
+          <tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Pro · $29 once</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Full scan of any public storefront</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Health score out of 100</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Findings ranked by revenue impact</td><td class="partial">top 2</td><td class="yes">all of them</td></tr>
+          <tr><td>App &amp; pixel detection with evidence</td><td class="partial">first 3 per stack</td><td class="yes">every match</td></tr>
+          <tr><td>Product table, sortable</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>CSV export of the catalogue</td><td class="no">—</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+      <p class="fineprint">
+        One payment of $29 — no subscription, no account, and the licence keeps working offline for
+        14 days between checks. What you see is what the page sees: no revenue, traffic or customer
+        data, and no login the store owner could trace back to you.
+      </p>
 
       <h2>Limits we would rather say out loud</h2>
       <ul>

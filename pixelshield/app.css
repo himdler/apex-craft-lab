@@ -266,6 +266,57 @@ body[data-printing="true"] #printSheet {
   color: var(--text-2);
 }
 
+/* ---------------------------------------------------------------------------
+   Paid-conversion block
+   ---------------------------------------------------------------------------
+   Sits in the licence sheet, right above the buy button: the four things a
+   free web tool does not do. Plain markup, no JS — it is the same text on
+   every screen and every language.
+   ------------------------------------------------------------------------ */
+
+.uplift {
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+}
+
+.uplift .pgroup__title {
+  margin-bottom: var(--sp-3);
+}
+
+.uplift__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.uplift__list li {
+  display: grid;
+  gap: 2px;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--text-2);
+}
+
+.uplift__list strong {
+  color: var(--text-1);
+  font-weight: var(--fw-semibold);
+}
+
+.prostrip__usp {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-3);
+}
+
+.prostrip__usp span {
+  display: block;
+}
+
 .pgroup {
   padding-bottom: var(--sp-7);
   margin-bottom: var(--sp-7);

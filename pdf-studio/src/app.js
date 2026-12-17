@@ -1386,6 +1386,7 @@
     byId('proText').textContent = gate.isPro
       ? t('pro.text.pro')
       : t('pro.text', { files: limits.files, pages: limits.pages });
+    byId('proUsp').hidden = gate.isPro;
     byId('btnUpgrade').textContent = t('pro.cta');
   }
 

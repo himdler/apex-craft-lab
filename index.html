@@ -2,9 +2,19 @@
 <!--
   Apex Craft Lab — index
   ==========================================================================
-  Minimal, self-contained landing page for the GitHub Pages site that hosts
-  the studio's product pages and legal documents. No external stylesheet,
-  font, script or image; one file.
+  Landing page for the GitHub Pages site that hosts the studio's product
+  pages and legal documents. Five products, each with a real screenshot
+  (assets/*.webp, 960×600 from the product's own capture set), the trust
+  facts that matter before a stranger pays (local processing, no account,
+  one-time licence) and a plain price next to the CTA.
+
+  No external stylesheet, font, script or image; one file plus five WebP
+  thumbnails. Prices here must match each product's src/config.js:
+    store-xray  Free · Pro $29        (popup.js PRODUCT.buyUrl)
+    invoice     $19 one-time          (invoice-studio/src/config.js)
+    pixelshield $19 one-time          (pixelshield/src/config.js)
+    pdf-studio  Free · Pro $15        (pdf-studio/src/config.js)
+    clipper     Free · Pro $19        (research-clipper/src/config.js)
 -->
 <html lang="en">
   <head>
@@ -14,7 +24,7 @@
     <title>Apex Craft Lab — small browser tools that keep your data on your machine</title>
     <meta
       name="description"
-      content="Five small, sharp browser tools from Apex Craft Lab: a Shopify storefront X-ray, an invoice studio that never uploads your client list, a research clipper for pages and AI chats, a photo privacy studio, and a local PDF studio. No accounts, no servers."
+      content="Five small, sharp browser tools from Apex Craft Lab: a Shopify storefront X-ray, an invoice studio that never uploads your client list, a research clipper for pages and AI chats, a photo privacy studio, and a local PDF studio. No accounts, no servers, one-time licences."
     />
     <link rel="canonical" href="https://apexcraftlab.com/" />
     <meta name="robots" content="index,follow" />
@@ -66,6 +76,8 @@
           },
           {
             "@type": "Offer",
+            "price": "19",
+            "priceCurrency": "USD",
             "itemOffered": {
               "@type": "SoftwareApplication",
               "name": "PixelShield Studio",
@@ -88,6 +100,8 @@
           },
           {
             "@type": "Offer",
+            "price": "19",
+            "priceCurrency": "USD",
             "itemOffered": {
               "@type": "SoftwareApplication",
               "name": "Research Clipper",
@@ -103,22 +117,26 @@
       :root {
         --canvas: #0b0d12;
         --surface: #12151d;
+        --surface-2: #0e1118;
         --border: #262b38;
         --text: #e8ebf2;
         --text-2: #b3bacb;
         --text-3: #8992a7;
         --accent: #a9b4ff;
+        --ok: #6ee7b7;
         --radius: 14px;
       }
       @media (prefers-color-scheme: light) {
         :root {
           --canvas: #f7f8fb;
           --surface: #ffffff;
+          --surface-2: #eef1f7;
           --border: #e2e6ef;
           --text: #141821;
           --text-2: #454e60;
           --text-3: #6b7488;
           --accent: #4338ca;
+          --ok: #047857;
         }
       }
       * {
@@ -126,7 +144,7 @@
       }
       body {
         margin: 0;
-        padding: 56px 20px 96px;
+        padding: 52px 20px 96px;
         background: var(--canvas);
         color: var(--text);
         font: 16px/1.68 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", "Segoe UI", Roboto,
@@ -134,7 +152,7 @@
         -webkit-font-smoothing: antialiased;
       }
       main {
-        max-width: 640px;
+        max-width: 940px;
         margin: 0 auto;
       }
       .brand {
@@ -152,40 +170,108 @@
         color: var(--accent);
       }
       h1 {
-        margin: 20px 0 10px;
-        font-size: 34px;
-        line-height: 1.2;
-        letter-spacing: -0.02em;
+        margin: 22px 0 12px;
+        font-size: 40px;
+        line-height: 1.14;
+        letter-spacing: -0.025em;
       }
-      p {
-        margin: 0 0 16px;
+      .lede {
+        margin: 0 0 26px;
+        max-width: 640px;
+        font-size: 18px;
+        line-height: 1.62;
         color: var(--text-2);
       }
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0 0 10px;
+        padding: 0;
+        list-style: none;
+      }
+      .badges li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px 9px 11px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+        font-size: 14px;
+        color: var(--text);
+      }
+      .badges svg {
+        flex: none;
+        width: 15px;
+        height: 15px;
+        color: var(--ok);
+      }
+      .badges b {
+        font-weight: 600;
+      }
+      .badges span {
+        color: var(--text-3);
+        font-weight: 400;
+      }
+      .trust-ko {
+        margin: 0 0 8px;
+        color: var(--text-3);
+        font-size: 13px;
+        letter-spacing: 0.01em;
+        word-break: keep-all;
+      }
+      h2 {
+        margin: 46px 0 6px;
+        font-size: 15px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-3);
+        font-weight: 600;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        margin-top: 16px;
+      }
       .card {
-        margin-top: 32px;
-        padding: 22px 22px 20px;
+        display: flex;
+        flex-direction: column;
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: var(--radius);
+        overflow: hidden;
       }
-      .card h2 {
-        margin: 0 0 6px;
-        font-size: 18px;
-        letter-spacing: -0.01em;
+      .shot {
+        display: block;
+        aspect-ratio: 16 / 10;
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--border);
       }
-      .card p {
-        margin: 0 0 14px;
-        font-size: 15px;
+      .shot img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 10px;
+        padding: 18px 20px 20px;
       }
       .card-head {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 8px;
+        gap: 10px;
       }
-      .card-head h2 {
+      .card-head h3 {
         margin: 0;
+        font-size: 18px;
+        letter-spacing: -0.01em;
       }
       .pill {
         flex: none;
@@ -201,14 +287,47 @@
         border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
         color: var(--accent);
       }
-      .launch {
-        font-weight: 600;
+      .body p {
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: var(--text-2);
+      }
+      .usp {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 13.5px;
+        color: var(--text-2);
+      }
+      .usp li {
+        position: relative;
+        padding-left: 15px;
+      }
+      .usp li::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 0.62em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+        opacity: 0.75;
       }
       .links {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 18px;
+        gap: 6px 16px;
+        margin-top: auto;
+        padding-top: 6px;
         font-size: 14px;
+      }
+      .launch {
+        font-weight: 600;
       }
       a {
         color: var(--accent);
@@ -217,12 +336,50 @@
       a:hover {
         text-decoration-thickness: 2px;
       }
+      .card--wide {
+        grid-column: span 2;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      }
+      .card--wide .shot {
+        aspect-ratio: auto;
+        align-self: stretch;
+        border-bottom: 0;
+        border-right: 1px solid var(--border);
+      }
       footer {
-        margin-top: 40px;
+        margin-top: 46px;
         padding-top: 18px;
         border-top: 1px solid var(--border);
         color: var(--text-3);
         font-size: 13px;
+      }
+      footer p {
+        margin: 0 0 6px;
+      }
+      @media (max-width: 760px) {
+        body {
+          padding: 36px 16px 72px;
+        }
+        h1 {
+          font-size: 30px;
+        }
+        .lede {
+          font-size: 16.5px;
+        }
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 18px;
+        }
+        .card--wide {
+          grid-column: auto;
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .card--wide .shot {
+          aspect-ratio: 16 / 10;
+          border-right: 0;
+          border-bottom: 1px solid var(--border);
+        }
       }
     </style>
   </head>
@@ -237,98 +394,167 @@
       </div>
 
       <h1>Small, sharp tools for the web.</h1>
-      <p>
-        Apex Craft Lab builds focused browser tools — no accounts, no servers, nothing sent
-        anywhere. This page hosts their product pages and legal documents.
+      <p class="lede">
+        Five focused browser tools. The work happens in your own tab: nothing is uploaded, there
+        is no account to create, and Pro is paid once.
       </p>
 
-      <section class="card">
-        <div class="card-head">
-          <h2>Shopify Store X-ray</h2>
-          <span class="pill">Chrome extension</span>
-        </div>
-        <p>
-          See what any Shopify storefront is really built with: the apps and tracking pixels it
-          loads, its theme, its catalog size, its price spread and a health score — then export the
-          catalog to CSV. One click on the toolbar icon, nothing sent anywhere.
-        </p>
-        <div class="links">
-          <a class="launch" href="store-xray/">Details &amp; install →</a>
-          <a href="store-xray/privacy.html">Privacy policy</a>
-        </div>
-      </section>
+      <ul class="badges">
+        <li>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <b>100% in your browser</b> <span>no upload, no server</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <b>No account</b> <span>no sign-up, no email</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <b>One-time licence</b> <span>no subscription</span>
+        </li>
+      </ul>
+      <p class="trust-ko" lang="ko">100% 브라우저 로컬 처리 · 계정 불필요 · 일회성 평생 라이선스(구독 없음)</p>
 
-      <section class="card">
-        <div class="card-head">
-          <h2>Local Invoice Studio</h2>
-          <span class="pill pill--price">$19 · one-time</span>
-        </div>
-        <p>
-          Write an invoice or a Korean 거래명세표 in the browser and print it to PDF: four templates,
-          your logo and brand colour, a signature pad, saved clients and invoice history. Everything
-          stays on your machine — no account, no upload.
-        </p>
-        <div class="links">
-          <a class="launch" href="invoice-studio/">Launch App →</a>
-          <a href="invoice-studio/privacy.html">Privacy policy</a>
-        </div>
-      </section>
+      <h2>The tools</h2>
 
-      <section class="card">
-        <div class="card-head">
-          <h2>PixelShield Studio</h2>
-          <span class="pill pill--price">$19 · one-time</span>
-        </div>
-        <p>
-          Share the photo, not the information in it. Cover a face, a licence plate, an address or a
-          document with a mosaic, a blur or a solid block — the app also strips EXIF and GPS, frames a
-          screenshot in a clean mockup and lays out 4×6 ID-photo sheets. Everything happens inside the
-          browser tab: no upload, no account, no server. Pro is $19 once: full resolution, 300 dpi, no
-          credit line, batch redaction.
-        </p>
-        <div class="links">
-          <a class="launch" href="pixelshield/">Launch App →</a>
-          <a href="pixelshield/privacy.html">Privacy policy</a>
-        </div>
-      </section>
+      <div class="grid">
+        <section class="card">
+          <a class="shot" href="store-xray/" aria-label="Shopify Store X-ray — details">
+            <img src="assets/store-xray.webp" width="960" height="600" decoding="async" alt="Store X-ray popup: each detected app and tracking pixel with the script or DOM marker that proves it." />
+          </a>
+          <div class="body">
+            <div class="card-head">
+              <h3>Shopify Store X-ray</h3>
+              <span class="pill">Free · Pro $29</span>
+            </div>
+            <p>
+              See what any Shopify storefront is really built with: the apps and tracking pixels
+              it loads, its theme, catalog size and a health score — every detection shown with the
+              script, cookie or DOM marker behind it.
+            </p>
+            <ul class="usp">
+              <li>Health score out of 100, findings ranked by revenue impact</li>
+              <li>App and pixel detection with the evidence attached</li>
+              <li>Catalog table; CSV export on Pro</li>
+            </ul>
+            <div class="links">
+              <a class="launch" href="store-xray/">Details &amp; install →</a>
+              <a href="https://chromewebstore.google.com/detail/ebniomeenkkocnmmfkbglckcednbecgm">Chrome Web Store</a>
+              <a href="store-xray/privacy.html">Privacy</a>
+            </div>
+          </div>
+        </section>
 
-      <section class="card">
-        <div class="card-head">
-          <h2>Local PDF Studio</h2>
-          <span class="pill">Free · Pro $15</span>
-        </div>
-        <p>
-          Merge, organize, watermark, sign and compress PDFs without sending them anywhere: reorder
-          real page thumbnails, add a watermark and page numbers, drop a signature onto a page,
-          flatten to a chosen quality and see the real file size before saving. Runs entirely in the
-          browser tab — contracts and IDs never leave the machine. Pro is $15 once.
-        </p>
-        <div class="links">
-          <a class="launch" href="pdf-studio/">Launch App →</a>
-          <a href="pdf-studio/privacy.html">Privacy policy</a>
-        </div>
-      </section>
+        <section class="card">
+          <a class="shot" href="invoice-studio/" aria-label="Local Invoice Studio — open the app">
+            <img src="assets/invoice-studio.webp" width="960" height="600" decoding="async" alt="Invoice Studio editor next to a live A4 invoice preview with a logo, line items and VAT." />
+          </a>
+          <div class="body">
+            <div class="card-head">
+              <h3>Local Invoice Studio</h3>
+              <span class="pill pill--price">$19 · one-time</span>
+            </div>
+            <p>
+              Write an invoice or a Korean 거래명세표 in the browser and print it to PDF: four
+              templates, your logo and signature, saved clients and history — all on your machine.
+            </p>
+            <ul class="usp">
+              <li>국문 거래명세표 and A4 / Letter layouts</li>
+              <li>Five currencies, VAT or sales tax per line</li>
+              <li>Drawn signature, saved clients, JSON backup</li>
+            </ul>
+            <div class="links">
+              <a class="launch" href="invoice-studio/">Launch app →</a>
+              <a href="invoice-studio/privacy.html">Privacy</a>
+            </div>
+          </div>
+        </section>
 
-      <section class="card">
-        <div class="card-head">
-          <h2>Research Clipper</h2>
-          <span class="pill">Free · Pro $19</span>
-        </div>
-        <p>
-          Turns the page or AI conversation you are reading into clean Markdown — headings, tables,
-          code and quotes kept, navigation and ads dropped — and keeps every clip, highlight and
-          note in a library that never leaves your browser. Obsidian and Notion front matter, batch
-          ZIP export, search across everything. A Chrome extension; Pro is a one-time licence.
-        </p>
-        <div class="links">
-          <a class="launch" href="research-clipper/">Details →</a>
-          <a href="https://chromewebstore.google.com/detail/cgpphhpfgoocjedhjloengplpfiehoee">Add to Chrome</a>
-          <a href="research-clipper/privacy.html">Privacy policy</a>
-        </div>
-      </section>
+        <section class="card">
+          <a class="shot" href="pixelshield/" aria-label="PixelShield Studio — open the app">
+            <img src="assets/pixelshield.webp" width="960" height="600" decoding="async" alt="PixelShield Studio: a document photo with the name, phone and card number mosaicked out, next to the redaction tools." />
+          </a>
+          <div class="body">
+            <div class="card-head">
+              <h3>PixelShield Studio</h3>
+              <span class="pill pill--price">$19 · one-time</span>
+            </div>
+            <p>
+              Share the photo, not the information in it. Cover a face, a plate or an account number
+              with mosaic, blur or a solid block — EXIF and GPS are stripped, and 4×6 ID-photo
+              sheets print at 300 dpi.
+            </p>
+            <ul class="usp">
+              <li>35×45 여권, 30×40 반명함, 51×51 — with cut marks</li>
+              <li>EXIF / GPS removed on export, and checkable</li>
+              <li>Batch redaction and no credit stamp on Pro</li>
+            </ul>
+            <div class="links">
+              <a class="launch" href="pixelshield/">Launch app →</a>
+              <a href="pixelshield/privacy.html">Privacy</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <a class="shot" href="pdf-studio/" aria-label="Local PDF Studio — open the app">
+            <img src="assets/pdf-studio.webp" width="960" height="600" decoding="async" alt="Local PDF Studio: a PDF page with a tiled watermark, the watermark panel and the page thumbnail rail." />
+          </a>
+          <div class="body">
+            <div class="card-head">
+              <h3>Local PDF Studio</h3>
+              <span class="pill">Free · Pro $15</span>
+            </div>
+            <p>
+              Merge, organize, watermark, sign and compress PDFs without sending them anywhere:
+              reorder real page thumbnails, drop a signature onto a page, see the real file size
+              before saving.
+            </p>
+            <ul class="usp">
+              <li>Korean watermark text that renders instead of tofu</li>
+              <li>Signature drawn in the tab, flattened into the page</li>
+              <li>Before / after size meter on every compression</li>
+            </ul>
+            <div class="links">
+              <a class="launch" href="pdf-studio/">Launch app →</a>
+              <a href="pdf-studio/privacy.html">Privacy</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card--wide">
+          <a class="shot" href="research-clipper/" aria-label="Research Clipper — details">
+            <img src="assets/research-clipper.webp" width="960" height="600" decoding="async" alt="Research Clipper library: clips listed by tag on the left, an article opened as Markdown with its table and speaker labels on the right." />
+          </a>
+          <div class="body">
+            <div class="card-head">
+              <h3>Research Clipper</h3>
+              <span class="pill">Free · Pro $19</span>
+            </div>
+            <p>
+              Turns the page or AI conversation you are reading into clean Markdown — headings,
+              tables, code and quotes kept, navigation and ads dropped — and keeps every clip,
+              highlight and note in a library that never leaves your browser.
+            </p>
+            <ul class="usp">
+              <li>ChatGPT, Claude, Gemini and Perplexity with speaker roles</li>
+              <li>Obsidian and Notion front matter, Markdown / ZIP / JSON export</li>
+              <li>Search across everything; Pro keeps the whole library</li>
+            </ul>
+            <div class="links">
+              <a class="launch" href="research-clipper/">Details →</a>
+              <a href="https://chromewebstore.google.com/detail/cgpphhpfgoocjedhjloengplpfiehoee">Add to Chrome</a>
+              <a href="research-clipper/privacy.html">Privacy</a>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <footer>
-        Questions: <a href="mailto:himdler@gmail.com">himdler@gmail.com</a>
+        <p>
+          Questions, licence trouble or a refund: <a href="mailto:himdler@gmail.com">himdler@gmail.com</a>
+        </p>
+        <p>Prices are in US dollars, charged once. Sales tax or VAT, where it applies, is added at checkout by the payment provider.</p>
       </footer>
     </main>
     <script data-goatcounter="https://apexcraftlab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

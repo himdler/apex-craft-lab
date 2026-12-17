@@ -6,7 +6,8 @@ Store listings point at.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Studio landing page, lists the products |
+| `index.html` | Studio landing page, lists the products with a screenshot of each |
+| `assets/` | Landing-page thumbnails: five 960×600 WebP files cut from each product's own capture set |
 | `store-xray/privacy.html` | Shopify Store X-ray privacy policy (the URL for its Chrome Web Store listing) |
 | `invoice-studio/` | Local Invoice Studio — the app itself, plus `privacy.html` |
 | `pixelshield/` | PixelShield Studio — the app itself, plus `privacy.html` |
@@ -31,6 +32,8 @@ Change the file there first, then copy it here and push. A test in the studio
 keeps each policy in sync with the code it describes, so the studio copy is the
 one to edit.
 
-The pages are self-contained (no external stylesheet, font, script or image), so
-they also work on any other static host. `invoice-studio/`, `pixelshield/` and
-`pdf-studio/` are served as static files; they have no build step.
+The pages are self-contained: no external stylesheet, font or script. The only
+images are the five WebP thumbnails in `assets/`, which the landing page shows
+next to each product (everything else draws its own pictures). `invoice-studio/`,
+`pixelshield/` and `pdf-studio/` are served as static files; they have no build
+step.
